@@ -557,6 +557,10 @@ h1,h2,h3,p{margin:0}
 :root{--cat-filter:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--cat-filter:invert(1) hue-rotate(180deg)}}
 :root[data-theme="dark"]{--cat-filter:invert(1) hue-rotate(180deg)}
+.lang{display:inline-flex;padding:3px;gap:2px;border-radius:999px;background:var(--surface)}
+.lang button{border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:600;line-height:1;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:30px;transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .cat{filter:var(--cat-filter);pointer-events:none;user-select:none;-webkit-user-drag:none}
 .cat-nav{position:fixed;z-index:51;width:44px;height:47px;left:0;top:0;filter:none;opacity:0;transform:translateY(-14px) scale(.6,-.6);transition:opacity .15s ease,transform .25s cubic-bezier(.34,1.56,.64,1)}
 .cat-nav.on{opacity:1;transform:scaleY(-1)}
@@ -594,7 +598,7 @@ h1,h2,h3,p{margin:0}
     <a class="brand" href="#home" id="brand">Simpfolk</a>
     <nav class="nav-links" id="nav-links" aria-label="Main"></nav>
     <div class="nav-end">
-      <a class="btn btn-sm nav-book" href="#contact">Contact</a>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="th" aria-pressed="false">ไทย</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
     </div>
   </div>
 </header>
@@ -921,7 +925,6 @@ function pxSection(s, ri, total) {
         <p class="px-mono">Record ${pad(ri + 1)} / ${pad(total)}</p>
         <h2 class="h-l">${esc(s.title)}</h2>
         <p class="px-blurb">${esc(s.blurb)}</p>
-        ${AUDIOMAP[s.id] ? '<p class="px-mono">♪ Hover to play its track</p>' : ''}
         <div class="px-counts">${s.chips.map(c => `<span class="px-chip">${esc(c)}</span>`).join('')}</div>
         <a class="btn" href="#px-${esc(s.id)}-grid" data-go>Scroll to frames ${ARR_D}</a>
       </div>
@@ -1398,5 +1401,6 @@ $('#lb-stage').addEventListener('pointerup', e => { if (sx === null) return; con
 </script>
 
 
+<script src="i18n.js"></script>
 </body>
 </html>

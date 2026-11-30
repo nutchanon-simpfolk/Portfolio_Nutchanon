@@ -1,0 +1,176 @@
+/* Thai / English switch.
+   Content stays in index.html + data.js as written; this file translates the rendered page (text nodes + a few aria attributes)
+   using exact-match dictionaries and a few patterns. Names, handles and technical terms are intentionally left as they are.
+   - EN dictionary: Thai text -> English
+   - TH dictionary: English text -> Thai
+   To change a translation or add a new sentence, edit the dictionaries below. */
+(() => {
+  const EN = {
+    'คณะนิเทศศาสตร์ เอกมัลติมีเดีย มหาวิทยาลัยรังสิต เกียรตินิยม': 'Faculty of Communication Arts (Multimedia), Rangsit University, with honours',
+    'มหาวิทยาลัยรังสิต': 'Rangsit University',
+    'คณะนิเทศศาสตร์ เอกมัลติมีเดีย': 'Faculty of Communication Arts, Multimedia major',
+    'เกียรตินิยม - จบการศึกษา 2025': 'First-class honours - Graduated 2025',
+    'ลาดพร้าว 12 กรุงเทพมหานคร': 'Lat Phrao 12, Bangkok',
+    'Side work · งานเสริม': 'Side work',
+    'รับไฟล์ ตั้งชื่อ สำรองข้อมูล': 'Receive the files, name them and back everything up.',
+    'คัดภาพ คัดช็อตที่ดีที่สุด': 'Cull the frames and pick the best shots.',
+    'ปรับสี โทน และรีทัช': 'Adjust colour and tone, then retouch.',
+    'ส่งไฟล์ตามขนาดและแพลตฟอร์มที่ต้องการ': 'Deliver files in the sizes and formats each platform needs.',
+    'ผู้ช่วยตากล้อง': 'Camera assistant', 'โลเคชัน': 'Location', 'นักแสดง': 'Actor',
+    'Creative writing': 'Creative writing',
+    '· หนังสั้นประกวดตอนมหาวิทยาลัย': '· A short film made for a university competition',
+    '· ความทรงจำที่ปวดร้าวจนก่อกำเนิดบุคลิกใหม่': '· A painful memory that gives birth to a new personality',
+    '· หนังสั้นถ่ายแบบจำกัดเวลา 3 ชั่วโมง': '· A short film shot within a 3-hour limit',
+    '· การดวลกันของเซียนพนัน': '· A duel between gambling masters',
+    '· สอนนักเรียนมัธยมทำหนัง ทั้งการแสดงและการใช้อุปกรณ์': '· Taught high-school students filmmaking, from acting to using the equipment',
+    '· การเดินตามความฝัน': '· Following a dream',
+    'ประสบการณ์ทำอีเวนต์': 'Event experience',
+    'ตำแหน่ง': 'Position',
+    'ประสานงานระหว่างลูกค้าและผู้จัด': 'Coordinated between the client and the organizers',
+    'ดูแลโปรแกรมหลังบ้าน': 'Looked after the back-office program',
+    'คอยตอบปัญหาลูกค้าและหาทางแก้ไข': 'Answered client questions and found solutions',
+    'ถามคำถาม สัมภาษณ์ผู้ชมข้างสนาม': 'Asked questions and interviewed spectators courtside',
+    'ถ่ายคลิปสำหรับไปตัดต่อทำสื่อออนไลน์': 'Shot clips to be edited into online content',
+    'ประสบการณ์เป็นวิทยากรและผู้ช่วยวิทยากร': 'Experience as a lecturer and assistant lecturer',
+    'วิทยาลัยอาชีวศึกษาสระบุรี': 'Saraburi Vocational College',
+    'กิจกรรมนักศึกษาทุน 2024': 'Scholarship students’ activity 2024',
+    'ให้คำปรึกษาและไกด์เกี่ยวกับกระบวนการทางการถ่ายทำ': 'Advised and guided students through the filming process',
+    'สอนวิธีคิดและคอยกำกับขณะจัดทำสื่อ': 'Taught how to think about content and directed while they produced it',
+    'โรงเรียนสระบุรีวิทยาคม': 'Saraburi Wittayakhom School',
+    'กิจกรรมนอกหลักสูตร 2023': 'Extracurricular activity 2023',
+    'อภิปรายเกี่ยวกับการเรียนการสอน และทุนการศึกษา': 'Led a discussion on teaching and learning, and on scholarships',
+    'จัดกิจกรรมตอบคำถามชิงของรางวัล': 'Ran a quiz activity with prizes',
+    'จัดหา KOL และครีเอเตอร์ให้ตรงกับแบรนด์และงบประมาณ พร้อมประสานงานจนจบแคมเปญ': 'Finding KOLs and creators that fit the brand and the budget, and coordinating until the campaign ends.',
+    'ค้นหาอินฟลูเอนเซอร์ที่เหมาะสมกับงาน และจัดทำพรีเซนต์สำหรับนำเสนอบริษัท': 'Searched for influencers suited to the job and prepared presentations for the company',
+    'จัดทำรีพอร์ตหลังจบแคมเปญเกี่ยวกับสินค้า': 'Prepared post-campaign reports on the products',
+    'ทำจ่ายตามรอบแก่อินฟลูเอนเซอร์แต่ละคน': 'Handled payments to each influencer on schedule',
+    'กด Artist เพื่อดูผลงานแยกตามศิลปิน หรือสลับ Color mode เพื่อดูแยกภาพสี/ขาวดำ': 'Tap Artist to browse by artist, or switch Color mode to split the photos into color and black & white.',
+    'ภาพบุคคล เบื้องหลัง และช่วงเวลาระหว่างงาน รวมไว้ด้วยกัน': 'Portraits, behind the scenes and in-between moments, all in one place.',
+    'ศิลปินที่ได้ร่วมงานด้วย ใช้ชื่อเดียวกับ Instagram กดชื่อหรือปุ่มเพื่อไปที่โปรไฟล์ หรือกดภาพเพื่อดูผลงาน': 'Artists I have worked with, named as on Instagram. Tap a name or button to open the profile, or tap a photo to view the work.',
+    'ปี 2026 @cosdent': '2026 @cosdent',
+    'กำลังเล่น': 'Playing', 'หยุดเพลงแล้ว': 'Paused', 'พร้อมเล่น': 'Ready',
+    'กด Play เพื่อเริ่มเพลง (เบราว์เซอร์บล็อก autoplay)': 'Press Play to start the music (the browser blocked autoplay)',
+    'ไฟล์เพลงไม่พบ — ตรวจสอบไฟล์ในโฟลเดอร์ audio': 'Music file not found'
+  };
+  const TH = {
+    'Home': 'หน้าแรก', 'Info': 'ข้อมูล', 'Editor': 'ตัดต่อ', 'Photographer': 'ถ่ายภาพ', 'Photo': 'ภาพ', 'Other': 'อื่นๆ', 'Contact': 'ติดต่อ',
+    'Hello, I’m': 'สวัสดี ผมคือ', 'Nickname · Simpfolk': 'ชื่อเล่น · Simpfolk',
+    'Photographer · Editor · Videographer': 'ช่างภาพ · ตัดต่อ · วิดีโอกราฟเฟอร์',
+    'Full resume': 'ดูเรซูเม่ฉบับเต็ม', 'Selected work': 'ผลงานคัดสรร', 'Photography': 'การถ่ายภาพ', 'View all photos': 'ดูภาพทั้งหมด',
+    'Video edits: A-roll and storytelling.': 'งานตัดต่อวิดีโอ: A-roll และสตอรีเทลลิง', 'View all edits': 'ดูงานตัดต่อทั้งหมด',
+    'Let’s make something.': 'มาสร้างอะไรสักอย่างด้วยกัน', 'Email': 'อีเมล', 'Copy email': 'คัดลอกอีเมล', 'Send email': 'ส่งอีเมล',
+    'Copy ID': 'คัดลอกไอดี', 'Add on LINE': 'เพิ่มเพื่อนใน LINE', 'Tel': 'โทร', 'Copy number': 'คัดลอกเบอร์', 'Call': 'โทรออก',
+    'Copied': 'คัดลอกแล้ว', 'Press Ctrl/Cmd + C': 'กด Ctrl/Cmd + C',
+    '© 2026 Simpfolk. All photographs belong to the photographer.': '© 2026 Simpfolk ภาพถ่ายทั้งหมดเป็นลิขสิทธิ์ของช่างภาพ',
+    'Back to top ↑': 'กลับขึ้นบน ↑', 'Record': 'แผ่นเสียง', 'Close ×': 'ปิด ×',
+    'Now playing': 'กำลังเล่น', '▶ Play': '▶ เล่น', 'Ⅱ Pause': 'Ⅱ หยุด', 'VOL': 'เสียง', 'Trying to start music…': 'กำลังเริ่มเพลง…',
+    'Resume': 'เรซูเม่', 'Education': 'การศึกษา', 'Experience': 'ประสบการณ์', 'Skills': 'ทักษะ',
+    '2025 – Now': '2025 – ปัจจุบัน', 'July – October 2024': 'กรกฎาคม – ตุลาคม 2024',
+    'Marketing': 'การตลาด', 'Video and Photographer': 'วิดีโอและถ่ายภาพ', 'Livestream': 'ไลฟ์สตรีม',
+    'Side work · งานเสริม': 'งานเสริม', 'Creative': 'ครีเอทีฟ', 'Graphic': 'กราฟิก',
+    'Portrait': 'พอร์ตเทรต', 'Candid': 'แคนดิด', 'Studio lighting': 'ไฟสตูดิโอ', 'Production': 'โปรดักชัน',
+    'Streaming': 'สตรีมมิง', 'Switcher': 'สวิตเชอร์', 'Sound Engineer': 'วิศวกรเสียง', 'Moderator': 'โมเดอเรเตอร์',
+    'Software': 'ซอฟต์แวร์', 'Equipment': 'อุปกรณ์',
+    'Explore the work': 'ดูผลงาน', 'Retouch, grade, cut': 'รีทัช เกรดสี ตัดต่อ', 'Artists & portraits': 'ศิลปินและภาพบุคคล', 'Events & KOL': 'อีเวนต์และ KOL',
+    'Video edits': 'งานตัดต่อวิดีโอ', 'A-roll Editing': 'ตัดต่อ A-roll', 'Storytelling': 'สตอรีเทลลิง',
+    'Workflow': 'ขั้นตอนการทำงาน', 'Ingest': 'นำเข้าไฟล์', 'Cull': 'คัดเลือก', 'Grade': 'เกรดสี', 'Deliver': 'ส่งมอบ',
+    'Before / After': 'ก่อน / หลัง', 'Before': 'ก่อน', 'After': 'หลัง',
+    'Short films': 'หนังสั้น', 'Detail': 'รายละเอียด', 'Concept': 'แนวคิด', 'Creative writing': 'งานเขียนเชิงสร้างสรรค์',
+    'Events': 'อีเวนต์', 'Workshop': 'เวิร์กชอป', 'KOL Sourcing': 'จัดหา KOL', 'Freelance': 'ฟรีแลนซ์',
+    'Staff, Coordinator': 'สตาฟ, ผู้ประสานงาน', 'Content Creator': 'ครีเอเตอร์คอนเทนต์', 'Assistant Lecturer': 'ผู้ช่วยวิทยากร', 'Lecturer': 'วิทยากร',
+    'September 2025': 'กันยายน 2025', 'July 2024': 'กรกฎาคม 2024',
+    'Have an event or a campaign brief?': 'มีอีเวนต์หรือบรีฟแคมเปญหรือเปล่า?',
+    'Send the date, place and goal. We’ll reply with a plan.': 'ส่งวันที่ สถานที่ และเป้าหมายมาได้เลย แล้วผมจะตอบกลับพร้อมแผนงาน',
+    'Frames,': 'ทุกเฟรม', 'on record.': 'ถูกบันทึกไว้', 'Artist': 'ศิลปิน', 'Artists': 'ศิลปิน', 'Photos': 'ภาพถ่าย', 'All': 'ทั้งหมด', 'Color mode': 'โหมดสี',
+    'Scroll to frames': 'เลื่อนดูภาพ', 'Color': 'สี', 'B&W': 'ขาวดำ', 'Black & White': 'ขาวดำ',
+    'Red sweeps, denim, white backdrops and silhouettes cut out by a single light.': 'โทนแดง ยีนส์ ฉากหลังสีขาว และเงาที่ถูกตัดด้วยแสงเดียว',
+    'Tuxedos, spotlights and long shadows. Contrast first, grain left in.': 'ทักซิโด้ สปอตไลต์ และเงายาว เน้นคอนทราสต์และเก็บเม็ดเกรนไว้',
+    'Main': 'เมนูหลัก', 'Open photographer page': 'เปิดหน้าถ่ายภาพ', 'Record slideshow': 'สไลด์โชว์แผ่นเสียง', 'Photo viewer': 'ตัวดูภาพ',
+    'Close viewer': 'ปิดตัวดูภาพ', 'Previous photo': 'ภาพก่อนหน้า', 'Next photo': 'ภาพถัดไป', 'Music player': 'ตัวเล่นเพลง',
+    'Play music': 'เล่นเพลง', 'Pause music': 'หยุดเพลง', 'Music volume': 'ระดับเสียงเพลง', 'Sections': 'ส่วนต่างๆ', 'View mode': 'โหมดการดู', 'Language': 'ภาษา'
+  };
+  const RULES = {
+    en: [
+      [/^(.+) · ปี 2026 @cosdent$/, (m) => `${m[1]} · 2026 @cosdent`]
+    ],
+    th: [
+      [/^(\d+) frames?$/, (m) => `${m[1]} ภาพ`],
+      [/^Color (\d+)$/, (m) => `สี ${m[1]}`], [/^B&W (\d+)$/, (m) => `ขาวดำ ${m[1]}`], [/^Photos (\d+)$/, (m) => `ภาพ ${m[1]}`],
+      [/^Record (\d+) \/ (\d+)$/, (m) => `แผ่นที่ ${m[1]} / ${m[2]}`],
+      [/^Artist · (\d+) frames?$/, (m) => `ศิลปิน · ${m[1]} ภาพ`],
+      [/^· (\d+) \/ (\d+) · (.+)$/, (m, t) => `· ${m[1]} / ${m[2]} · ${t(m[3])}`],
+      [/^Open frame (\d+) of (.+)$/, (m) => `เปิดภาพที่ ${m[1]} ของ ${m[2]}`],
+      [/^Play slideshow: (.+)$/, (m, t) => `เล่นสไลด์โชว์: ${t(m[1])}`],
+      [/^Open (.+) frames$/, (m, t) => `เปิดภาพ ${t(m[1])}`],
+      [/^Open (A-roll|Storytelling) (\d+)$/, (m) => `เปิด ${m[1]} ${m[2]}`],
+      [/^Play (A-roll|Storytelling) (\d+)$/, (m) => `เล่น ${m[1]} ${m[2]}`],
+      [/^Open @(.+)$/, (m) => `เปิด @${m[1]}`],
+      [/^Edit reel · (.+)$/, (m) => `รีลตัดต่อ · ${m[1]}`]
+    ]
+  };
+  let lang = 'en';
+  const dict = () => (lang === 'th' ? TH : EN);
+  function tr(s) {
+    const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s);
+    const core = m[2];
+    if (!core) return s;
+    const d = dict();
+    let out = Object.prototype.hasOwnProperty.call(d, core) ? d[core] : null;
+    if (out === null) {
+      for (const [re, fn] of RULES[lang]) { const r = re.exec(core); if (r) { out = fn(r, c => { const x = tr(c); return x; }); break; } }
+    }
+    return out === null ? s : m[1] + out + m[3];
+  }
+  const TXT = new WeakMap(), ATT = new WeakMap();
+  const SKIP = /^(SCRIPT|STYLE|TEXTAREA|IFRAME|NOSCRIPT)$/;
+  const ATTRS = ['aria-label', 'title'];
+  const skipEl = el => !el || SKIP.test(el.tagName) || (el.closest && el.closest('[translate="no"]'));
+  function doText(n) {
+    if (skipEl(n.parentElement)) return;
+    const rec = TXT.get(n);
+    const orig = rec && n.nodeValue === rec.shown ? rec.orig : n.nodeValue;
+    const out = tr(orig);
+    if (out !== n.nodeValue) n.nodeValue = out;
+    TXT.set(n, { orig, shown: out });
+  }
+  function doAttrs(el) {
+    if (skipEl(el)) return;
+    let rec = ATT.get(el); if (!rec) { rec = {}; ATT.set(el, rec); }
+    for (const a of ATTRS) {
+      if (!el.hasAttribute(a)) continue;
+      const cur = el.getAttribute(a), r = rec[a];
+      const orig = r && cur === r.shown ? r.orig : cur;
+      const out = tr(orig);
+      if (out !== cur) el.setAttribute(a, out);
+      rec[a] = { orig, shown: out };
+    }
+  }
+  function walk(root) {
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1) return;
+    if (skipEl(root)) return;
+    doAttrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else if (n.hasAttribute('aria-label') || n.hasAttribute('title')) doAttrs(n); }
+  }
+  const mo = new MutationObserver(list => {
+    for (const m of list) {
+      if (m.type === 'characterData') doText(m.target);
+      else if (m.type === 'attributes') doAttrs(m.target);
+      else m.addedNodes.forEach(walk);
+    }
+  });
+  function setLang(l, save) {
+    lang = l === 'th' ? 'th' : 'en';
+    document.documentElement.lang = lang;
+    if (save) { try { localStorage.setItem('lang', lang); } catch (e) {} }
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    walk(document.body);
+  }
+  let stored = null; try { stored = localStorage.getItem('lang'); } catch (e) {}
+  const initial = stored === 'th' || stored === 'en' ? stored : ((navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en');
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang, true); });
+  setLang(initial, false);
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  window.SITE_LANG = { set: l => setLang(l, true), get: () => lang };
+})();
