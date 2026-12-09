@@ -67,8 +67,7 @@ window.SITE = {
       { group: 'Photography', items: ['Portrait', 'Candid', 'Studio lighting', 'Production'] },
       { group: 'Streaming', items: ['Switcher', 'Sound Engineer', 'Moderator'] },
       { group: 'Software', items: ['CapCut', 'Premiere Pro', 'Photoshop', 'OBS'] },
-      /* Equipment: กลุ่มเดียว แบ่งเป็นบรรทัดตามยี่ห้อ (ใช้ lines แทน items) */
-      { group: 'Equipment', lines: [{ label: 'Canon', items: ['R5', 'R8', 'Mark IV', '800D'] }, { label: 'Nikon', items: ['6D'] }] }
+      { group: 'Equipment', items: ['Canon R5', 'Canon R8', 'Canon 5D Mark IV', 'Canon 800D', 'Nikon D6'] }
     ],
     soft: [
       { title: 'Communication', detail: 'ตัวอย่างสั้น ๆ ที่แสดงว่าทำได้จริง' },
