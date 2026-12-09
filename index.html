@@ -336,7 +336,9 @@ h1,h2,h3,p{margin:0}
 .r-edu .r-i span{font-size:clamp(15px,4.3vw,18px);white-space:pre;overflow:hidden}
 .r-sk{margin-bottom:30px}
 .r-sk:last-child{margin-bottom:0}
-.r-side{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.r-edu{display:flex;flex-direction:column}
+.r-side{margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
+.r-edu .r-contact{margin-bottom:36px}
 .r-sub{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
 .r-si{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .r-si b{font-size:16px;font-weight:600}
@@ -847,8 +849,9 @@ function infoView() {
             </ul>
             ${S.contact.tiktok ? `<div class="row" style="margin-top:14px"><a class="chip" target="_blank" rel="noopener" href="https://www.tiktok.com/@${esc(S.contact.tiktok.replace(/^@/, ''))}">TikTok</a></div>` : ''}
           </div>
+          ${I.experience.some(e => e.side) ? `<div class="r-side"><h3 class="r-sub">Side work · งานเสริม</h3>${I.experience.filter(e => e.side).map(e => `<div class="r-si"><b>${esc(e.title || e.org)}</b><span class="tl-p">${esc(e.period)}</span>${(e.points || []).length ? `<div class="chips">${e.points.map(p => `<span class="chip">${esc(p)}</span>`).join('')}</div>` : ''}${(e.links || []).length ? `<div class="tl-links">${e.links.map(l => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>`).join('')}</div>` : ''}
         </section>
-        <section><h2 class="r-h">Experience</h2><div class="tl">${I.experience.filter(e => !e.side).map(e => `<div class="tl-i"><span class="tl-p">${esc(e.period)}</span><b>${esc(e.title || e.org)}</b>${e.title && e.org ? `<span>${esc(e.org)}</span>` : ''}${(e.groups || []).map(g => `<div class="tl-g"><b>${esc(g.h)}</b><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}${(e.points || []).map(p => `<span>${esc(p)}</span>`).join('')}${(e.links || []).length ? `<div class="tl-links">${e.links.map(l => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>`).join('')}</div>${I.experience.some(e => e.side) ? `<div class="r-side"><h3 class="r-sub">Side work · งานเสริม</h3>${I.experience.filter(e => e.side).map(e => `<div class="r-si"><b>${esc(e.title || e.org)}</b><span class="tl-p">${esc(e.period)}</span>${(e.points || []).length ? `<div class="chips">${e.points.map(p => `<span class="chip">${esc(p)}</span>`).join('')}</div>` : ''}${(e.links || []).length ? `<div class="tl-links">${e.links.map(l => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>`).join('')}</div>` : ''}</section>
+        <section><h2 class="r-h">Experience</h2><div class="tl">${I.experience.filter(e => !e.side).map(e => `<div class="tl-i"><span class="tl-p">${esc(e.period)}</span><b>${esc(e.title || e.org)}</b>${e.title && e.org ? `<span>${esc(e.org)}</span>` : ''}${(e.groups || []).map(g => `<div class="tl-g"><b>${esc(g.h)}</b><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}${(e.points || []).map(p => `<span>${esc(p)}</span>`).join('')}${(e.links || []).length ? `<div class="tl-links">${e.links.map(l => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>`).join('')}</div></section>
         <section><h2 class="r-h">Skills</h2>
           ${I.hard.map(h => `<div class="r-sk"><small>${esc(h.group)}</small>${h.lines ? h.lines.map(l => `<div class="r-ln"><span>${esc(l.label)}</span><div class="chips">${l.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('') : `<div class="chips">${h.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>`}</div>`).join('')}
         </section>
