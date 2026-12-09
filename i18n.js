@@ -21,7 +21,7 @@
     'เก็บภาพบรรยากาศและเบื้องหลังขณะถ่ายทำ': 'Capture atmosphere and behind-the-scenes footage on set',
     'คุมหน้าจอไลฟ์สตรีมและตัดสลับภาพหลายมุมมอง': 'Operate the livestream screen and switch between multiple camera angles',
     'เช็คเสียง ไมค์ และอุปกรณ์ต่างๆ สำหรับไลฟ์สตรีมสด': 'Check audio, mics and equipment for live streams',
-    'สแตนด์บายและแก้ไขปัญหาเฉพาะหน้า เช่น ไมค์ดับ ช็อต': 'Stand by and fix problems on the spot, e.g. mic dropouts and electrical shorts',
+    'สแตนด์บายและแก้ไขปัญหาเฉพาะหน้า เช่น ไมค์ดับ ช็อต': 'Stand by and fix problems on the spot, e.g. mic problems or no sound',
     'คณะนิเทศศาสตร์ เอกมัลติมีเดีย': 'Faculty of Communication Arts, Multimedia major',
     'เกียรตินิยม - จบการศึกษา 2025': 'First-class honours - Graduated 2025',
     'ลาดพร้าว 12 กรุงเทพมหานคร': 'Lat Phrao 12, Bangkok',
