@@ -81,8 +81,8 @@
     '2025 – Now': '2025 – ปัจจุบัน', 'July – October 2024': 'กรกฎาคม – ตุลาคม 2024',
     
     'Side work · งานเสริม': 'งานเสริม', 'Creative': 'ครีเอทีฟ', 'Graphic': 'กราฟิก',
-    'Portrait': 'พอร์ตเทรต', 'Candid': 'แคนดิด', 'Studio lighting': 'ไฟสตูดิโอ', 'Production': 'โปรดักชัน',
-    'Streaming': 'สตรีมมิง', 'Switcher': 'สวิตเชอร์', 'Sound Engineer': 'วิศวกรเสียง', 'Moderator': 'โมเดอเรเตอร์',
+    'Portrait': 'ถ่ายภาพบุคคล', 'Candid': 'ถ่ายบรรยากาศและเบื้องหลัง', 'Studio lighting': 'จัดแสง', 'Production': 'ถ่ายโปรดักชัน',
+    'Streaming': 'สตรีมมิง', 'Switcher': 'ผู้ควบคุมการสลับภาพ', 'Sound Engineer': 'เจ้าหน้าที่เทคนิคเสียง', 'Moderator': 'โมเดอเรเตอร์',
     'Software': 'ซอฟต์แวร์', 'Equipment': 'อุปกรณ์',
     'Explore the work': 'ดูผลงาน', 'Retouch, grade, cut': 'รีทัช เกรดสี ตัดต่อ', 'Artists & portraits': 'ศิลปินและภาพบุคคล', 'Events & KOL': 'อีเวนต์และ KOL',
     'Video edits': 'งานตัดต่อวิดีโอ',
