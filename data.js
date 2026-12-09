@@ -49,8 +49,14 @@ window.SITE = {
     ],
     /* experience แสดงเป็นไทม์ไลน์ เรียงจากล่าสุดไปเก่าสุด  title = ตำแหน่ง (เว้นว่างได้ ถ้าไม่ใส่จะแสดงชื่อบริษัทเป็นหัวข้อ) */
     experience: [
-      { period: '2025 – Now', title: '', org: 'COSDENT COMPANY LIMITED', points: ['Marketing', 'Video and Photographer'] },
-      { period: 'July – October 2024', title: '', org: 'Mainstand Creator (Thailand) Co., Ltd', points: ['Video and Photographer', 'Livestream'] },
+      { period: '2025 – Now', title: '', org: 'COSDENT COMPANY LIMITED', groups: [
+        { h: 'การตลาด', items: ['วางแผนการสร้างคอนเทนต์ ให้สอดคล้องกับอินฟลูเอ็นเซอร์แต่ละคน', 'วางสตอรี่บอร์ดเสนอทีม', 'นำคอนเทนต์ที่มีกระแสมาปรับใช้ให้สอดคล้องกับแบรนด์', 'ติดตามข้อมูลหลังบ้านทั้งด้านออแกนิคและยิงโฆษณา (ads)'] },
+        { h: 'วิดีโอและถ่ายภาพ', items: ['จัดทำคลิปยาวและคลิปสั้น ทั้งสไตล์ youtube และ tiktok', 'จัดองค์ประกอบของคลิปให้มีสไตล์เหมือนกันหรือไปในทิศทางเดียวกันตลอด', 'จัดไฟและท่าทางของแบบ', 'คิดไอเดียและท่าโพส'] }
+      ] },
+      { period: 'July – October 2024', title: '', org: 'Mainstand Creator (Thailand) Co., Ltd', groups: [
+        { h: 'วิดีโอและถ่ายภาพ', items: ['จัดแสง องค์ประกอบ พร็อพ สำหรับถ่ายทำคลิปยาว youtube', 'เก็บภาพบรรยากาศและเบื้องหลังขณะถ่ายทำ'] },
+        { h: 'ไลฟ์สตรีม', items: ['คุมหน้าจอไลฟ์สตรีมและตัดสลับภาพหลายมุมมอง', 'เช็คเสียง ไมค์ และอุปกรณ์ต่างๆ สำหรับไลฟ์สตรีมสด', 'สแตนด์บายและแก้ไขปัญหาเฉพาะหน้า เช่น ไมค์ดับ ช็อต'] }
+      ] },
       { side: true, period: '2024 – 2026', title: 'Content Creator - Outsidezitys', org: '', points: ['Editor', 'Creative', 'Graphic'],
         links: [
           { label: 'TikTok', url: 'https://www.tiktok.com/@outsidezitys' },

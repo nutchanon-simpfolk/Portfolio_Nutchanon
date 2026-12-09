@@ -316,6 +316,11 @@ h1,h2,h3,p{margin:0}
 .tl-i:first-child::before{background:var(--green)}
 .tl-p{font-family:var(--mono);font-size:12px;color:var(--green);letter-spacing:.02em}
 .tl-i>span:not(.tl-p){color:var(--mute);font-size:14px}
+.tl-g{margin-top:8px}
+.tl-g>b{display:block;font-size:14px;font-weight:600;color:var(--fg)}
+.tl-g ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.tl-g li{position:relative;padding-left:14px;font-size:14px;line-height:1.5;color:var(--mute)}
+.tl-g li::before{content:'–';position:absolute;left:0}
 .r-sum{color:var(--accent);font-weight:600;margin-top:14px;max-width:52ch}
 .r-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:var(--mute)}
 .r-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,48px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
@@ -840,7 +845,7 @@ function infoView() {
             ${S.contact.tiktok ? `<div class="row" style="margin-top:14px"><a class="chip" target="_blank" rel="noopener" href="https://www.tiktok.com/@${esc(S.contact.tiktok.replace(/^@/, ''))}">TikTok</a></div>` : ''}
           </div>
         </section>
-        <section><h2 class="r-h">Experience</h2><div class="tl">${I.experience.filter(e => !e.side).map(e => `<div class="tl-i"><span class="tl-p">${esc(e.period)}</span><b>${esc(e.title || e.org)}</b>${e.title && e.org ? `<span>${esc(e.org)}</span>` : ''}${(e.points || []).map(p => `<span>${esc(p)}</span>`).join('')}${(e.links || []).length ? `<div class="tl-links">${e.links.map(l => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>`).join('')}</div>${I.experience.some(e => e.side) ? `<div class="r-side"><h3 class="r-sub">Side work · งานเสริม</h3>${I.experience.filter(e => e.side).map(e => `<div class="r-si"><b>${esc(e.title || e.org)}</b><span class="tl-p">${esc(e.period)}</span>${(e.points || []).length ? `<div class="chips">${e.points.map(p => `<span class="chip">${esc(p)}</span>`).join('')}</div>` : ''}${(e.links || []).length ? `<div class="tl-links">${e.links.map(l => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>`).join('')}</div>` : ''}</section>
+        <section><h2 class="r-h">Experience</h2><div class="tl">${I.experience.filter(e => !e.side).map(e => `<div class="tl-i"><span class="tl-p">${esc(e.period)}</span><b>${esc(e.title || e.org)}</b>${e.title && e.org ? `<span>${esc(e.org)}</span>` : ''}${(e.groups || []).map(g => `<div class="tl-g"><b>${esc(g.h)}</b><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}${(e.points || []).map(p => `<span>${esc(p)}</span>`).join('')}${(e.links || []).length ? `<div class="tl-links">${e.links.map(l => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>`).join('')}</div>${I.experience.some(e => e.side) ? `<div class="r-side"><h3 class="r-sub">Side work · งานเสริม</h3>${I.experience.filter(e => e.side).map(e => `<div class="r-si"><b>${esc(e.title || e.org)}</b><span class="tl-p">${esc(e.period)}</span>${(e.points || []).length ? `<div class="chips">${e.points.map(p => `<span class="chip">${esc(p)}</span>`).join('')}</div>` : ''}${(e.links || []).length ? `<div class="tl-links">${e.links.map(l => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>`).join('')}</div>` : ''}</section>
         <section><h2 class="r-h">Skills</h2>
           ${I.hard.map(h => `<div class="r-sk"><small>${esc(h.group)}</small>${h.lines ? h.lines.map(l => `<div class="r-ln"><span>${esc(l.label)}</span><div class="chips">${l.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('') : `<div class="chips">${h.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>`}</div>`).join('')}
         </section>
