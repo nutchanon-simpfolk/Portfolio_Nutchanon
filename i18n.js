@@ -54,11 +54,10 @@
   };
   const TH = {
     'Home': 'หน้าแรก', 'Info': 'ข้อมูล', 'Editor': 'ตัดต่อ', 'Photographer': 'ถ่ายภาพ', 'Photo': 'ภาพ', 'Other': 'อื่นๆ', 'Contact': 'ติดต่อ',
-    'Hello, I’m': 'สวัสดี ผมคือ', 'Nickname · Simpfolk': 'ชื่อเล่น · Simpfolk',
-    'Photographer · Editor · Videographer': 'ช่างภาพ · ตัดต่อ · วิดีโอกราฟเฟอร์',
+    'Hello, I’m': 'สวัสดี ผมคือ', 'Nickname · Simpfolk': 'ชื่อเล่น · ซิมโฟล์ค', 'Nutchanon Pumduang': 'ณัฐชนน พุ่มดวง', 'Content creator, Marketing': 'คอนเทนต์ครีเอเตอร์, การตลาด',
     'Full resume': 'ดูเรซูเม่ฉบับเต็ม', 'Selected work': 'ผลงานคัดสรร', 'Photography': 'การถ่ายภาพ', 'View all photos': 'ดูภาพทั้งหมด',
-    'Video edits: A-roll and storytelling.': 'งานตัดต่อวิดีโอ: A-roll และสตอรีเทลลิง', 'View all edits': 'ดูงานตัดต่อทั้งหมด',
-    'Let’s make something.': 'มาสร้างอะไรสักอย่างด้วยกัน', 'Email': 'อีเมล', 'Copy email': 'คัดลอกอีเมล', 'Send email': 'ส่งอีเมล',
+    'Video edits: A-roll and storytelling.': 'ตัดต่อวิดีโอ: A-roll และ Storytelling', 'View all edits': 'ดูงานตัดต่อทั้งหมด',
+    'Email': 'อีเมล', 'Copy email': 'คัดลอกอีเมล', 'Send email': 'ส่งอีเมล',
     'Copy ID': 'คัดลอกไอดี', 'Add on LINE': 'เพิ่มเพื่อนใน LINE', 'Tel': 'โทร', 'Copy number': 'คัดลอกเบอร์', 'Call': 'โทรออก',
     'Copied': 'คัดลอกแล้ว', 'Press Ctrl/Cmd + C': 'กด Ctrl/Cmd + C',
     '© 2026 Simpfolk. All photographs belong to the photographer.': '© 2026 Simpfolk ภาพถ่ายทั้งหมดเป็นลิขสิทธิ์ของช่างภาพ',
@@ -72,7 +71,7 @@
     'Streaming': 'สตรีมมิง', 'Switcher': 'สวิตเชอร์', 'Sound Engineer': 'วิศวกรเสียง', 'Moderator': 'โมเดอเรเตอร์',
     'Software': 'ซอฟต์แวร์', 'Equipment': 'อุปกรณ์',
     'Explore the work': 'ดูผลงาน', 'Retouch, grade, cut': 'รีทัช เกรดสี ตัดต่อ', 'Artists & portraits': 'ศิลปินและภาพบุคคล', 'Events & KOL': 'อีเวนต์และ KOL',
-    'Video edits': 'งานตัดต่อวิดีโอ', 'A-roll Editing': 'ตัดต่อ A-roll', 'Storytelling': 'สตอรีเทลลิง',
+    'Video edits': 'งานตัดต่อวิดีโอ',
     'Workflow': 'ขั้นตอนการทำงาน', 'Ingest': 'นำเข้าไฟล์', 'Cull': 'คัดเลือก', 'Grade': 'เกรดสี', 'Deliver': 'ส่งมอบ',
     'Before / After': 'ก่อน / หลัง', 'Before': 'ก่อน', 'After': 'หลัง',
     'Short films': 'หนังสั้น', 'Detail': 'รายละเอียด', 'Concept': 'แนวคิด', 'Creative writing': 'งานเขียนเชิงสร้างสรรค์',
@@ -102,6 +101,7 @@
       [/^Open frame (\d+) of (.+)$/, (m) => `เปิดภาพที่ ${m[1]} ของ ${m[2]}`],
       [/^Play slideshow: (.+)$/, (m, t) => `เล่นสไลด์โชว์: ${t(m[1])}`],
       [/^Open (.+) frames$/, (m, t) => `เปิดภาพ ${t(m[1])}`],
+      [/^(\d+) years old$/, (m) => `อายุ ${m[1]} ปี`],
       [/^Open (A-roll|Storytelling) (\d+)$/, (m) => `เปิด ${m[1]} ${m[2]}`],
       [/^Play (A-roll|Storytelling) (\d+)$/, (m) => `เล่น ${m[1]} ${m[2]}`],
       [/^Open @(.+)$/, (m) => `เปิด @${m[1]}`],
@@ -166,6 +166,7 @@
     if (save) { try { localStorage.setItem('lang', lang); } catch (e) {} }
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     walk(document.body);
+    document.dispatchEvent(new Event('langchange'));
   }
   let stored = null; try { stored = localStorage.getItem('lang'); } catch (e) {}
   const initial = stored === 'th' || stored === 'en' ? stored : ((navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en');

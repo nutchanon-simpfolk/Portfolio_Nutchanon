@@ -15,7 +15,8 @@ window.SITE = {
   profile: {
     photo: 'images/profile.jpg',
     fullName: 'Nutchanon Pumduang',
-    title: 'Photographer · Editor · Videographer',  // ตำแหน่งที่ต้องการแสดง
+    title: 'Content creator, Marketing',
+    age: 24,  // ตำแหน่งที่ต้องการแสดง
     intro: 'คณะนิเทศศาสตร์ เอกมัลติมีเดีย มหาวิทยาลัยรังสิต เกียรตินิยม',
     address: 'ลาดพร้าว 12 กรุงเทพมหานคร'                   // ที่อยู่ที่แสดงในเรซูเม่ (หน้า Info) เว้นว่าง = ไม่แสดง
   },
