@@ -318,7 +318,7 @@ h1,h2,h3,p{margin:0}
 .tl-i>span:not(.tl-p){color:var(--mute);font-size:14px}
 .tl-g{margin-top:10px;padding:12px 14px 13px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
 .tl-gs{margin-top:10px;padding:4px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-.tl-gs .tl-g{margin:0;padding:9px 0 10px;border:0;border-radius:0;background:none}
+.tl-gs .tl-g{margin:0;padding:7px 0 8px;border:0;border-radius:0;background:none}
 .tl-gs .tl-g+.tl-g{border-top:1px solid var(--line)}
 .tl-gs .tl-g>b{font-size:12px}
 .tl-gs .tl-g ul{margin-top:5px;gap:3px}
@@ -343,8 +343,8 @@ h1,h2,h3,p{margin:0}
 .r-sk{margin-bottom:30px}
 .r-sk:last-child{margin-bottom:0}
 .r-edu{display:flex;flex-direction:column}
-.r-side{margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
-.r-edu .r-contact{margin-bottom:36px}
+.r-side{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.r-edu .r-contact{margin-top:12px;margin-bottom:12px}
 .r-sub{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
 .r-si{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .r-si b{font-size:16px;font-weight:600}
@@ -839,8 +839,8 @@ function infoView() {
         <div>
           <p class="eyebrow">Resume</p>
           <h1 class="h-xl r-name">${esc(P.fullName || S.name)}</h1>
-          ${P.fullName ? `<p class="r-full">Nickname · ${esc(S.name)}</p>` : ''}
-          ${P.age ? `<p class="r-full" style="margin-top:2px">${esc(P.age)} years old</p>` : ''}
+          ${P.fullName ? `<p class="r-full"><span>Nickname · ${esc(S.name)}</span>${P.age ? ` · <span>${esc(P.age)} years old</span>` : ''}</p>` : ''}
+          ${P.address ? `<p class="r-full" style="margin-top:2px">${esc(P.address)}</p>` : ''}
           <p class="r-title">${esc(P.title || S.roles.join(' · '))}</p>
           <div class="hero-actions">
             ${S.cv ? `<a class="btn btn-ghost" href="${esc(S.cv)}" target="_blank" rel="noopener">Download CV</a>` : ''}
@@ -856,7 +856,6 @@ function infoView() {
               <li><a href="mailto:${esc(S.contact.email)}?subject=Inquiry">${IC.mail}${esc(S.contact.email)}</a></li>
               ${lineId ? `<li><a target="_blank" rel="noopener" href="${lineId.startsWith('@') ? 'https://line.me/R/ti/p/%40' + encodeURIComponent(lineId.replace(/^@/, '')) : 'https://line.me/ti/p/~' + encodeURIComponent(lineId)}">${IC.chat}LINE ${esc(lineId)}</a></li>` : ''}
               ${igs.map(h => `<li><a target="_blank" rel="noopener" href="https://instagram.com/${encodeURIComponent(h)}">${IC.camera}@${esc(h)}</a></li>`).join('')}
-              ${P.address ? `<li><span>${IC.pin}${esc(P.address)}</span></li>` : ''}
             </ul>
             ${S.contact.tiktok ? `<div class="row" style="margin-top:14px"><a class="chip" target="_blank" rel="noopener" href="https://www.tiktok.com/@${esc(S.contact.tiktok.replace(/^@/, ''))}">TikTok</a></div>` : ''}
           </div>
