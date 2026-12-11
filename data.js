@@ -163,7 +163,9 @@ window.SITE = {
      url = ลิงก์ TikTok แบบเต็ม (…/video/ตัวเลข)   cover = รูปปก (วางไว้ใน images/video/ ได้)
      ตอนนี้เป็น mock-up: ใช้รูปถ่ายเป็นปกชั่วคราวและยังไม่มีลิงก์ */
   videos: [
-    { title: 'Video 01', url: 'https://www.youtube.com/shorts/Fy3lUv8tlQw', cover: 'images/cover/cover-10.png', fb: 'images/faymay/faymay6.jpg' }  /* ยังไม่มีภาพปก: อัปโหลด cover-10.png ไว้ที่ images/cover/ */
+    /* ยังไม่มีภาพปก: อัปโหลด cover-10.png / cover-11.png ไว้ที่ images/cover/ (ระหว่างนี้ใช้ภาพสำรอง fb) */
+    { title: 'Video 01', url: 'https://youtu.be/Gown9l9v5Jo', cover: 'images/cover/cover-10.png', fb: 'images/faymay/faymay6.jpg' },  /* คลิปหลัก */
+    { title: 'Video 02', url: 'https://www.youtube.com/shorts/Fy3lUv8tlQw', cover: 'images/cover/cover-11.png', fb: 'images/faymay/faymay2.jpg' }
   ],
 
   /* ---------- หน้า Editor ---------- */
