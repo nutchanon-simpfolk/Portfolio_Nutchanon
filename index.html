@@ -778,7 +778,9 @@ function homeView() {
     </a>`).join('');
   const vids = ((H.videos && H.videos.length) ? H.videos : [0, 1, 2, 3]).map(i => ({ v: S.videos[i], i })).filter(x => x.v).slice(0, 4);
   const meta = metaHtml();
-  const edClips = reelGroups().flatMap(g => g.clips.slice(0, 2)).slice(0, 4);
+  /* Home shows: A-roll 01, Storytelling 01-02, Transition 01 */
+  const edAll = reelGroups().flatMap(g => g.clips), edPick = ['A-roll 01', 'Storytelling 01', 'Storytelling 02', 'Transition 01'];
+  const edClips = edPick.map(t => edAll.find(c => c.title === t)).filter(Boolean);
   /* Home photography: plain photos (no IG card). order of prominence: faymay, prangfah, fah, ply */
   const pick = f => ALL.find(p => p.f === f);
   const hp = ['faymay6.jpg', 'faymay8.jpg', 'faymay4.jpg', 'faymay3.jpg', 'luna2.jpg', 'prangfah6.jpg', 'fah1.jpg', 'ply1.jpg'].map(pick).filter(Boolean);
