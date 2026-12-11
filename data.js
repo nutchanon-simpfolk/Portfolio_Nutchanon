@@ -132,7 +132,7 @@ window.SITE = {
         { f:'prangfah2.jpg', src:'images/prangfah/prangfah2.jpg', artist:'boooon_20', event:'', w:888, h:1333, t:'portrait', alt:'Two women in corset tops smiling at each other on a white backdrop' },
         { f:'prangfah3.jpg', src:'images/prangfah/prangfah3.jpg', artist:'boooon_20', event:'', w:1150, h:1726, t:'candid', alt:'Woman in a light blue top smiling with arms crossed, another woman in the foreground' },
         { f:'prangfah4.jpg', src:'images/prangfah/prangfah4.jpg', artist:'boooon_20', event:'', w:888, h:1333, t:'candid', alt:'Two women behind a dark panel, one resting her head on her arm' },
-        { f:'drdaniel.jpg', src:'images/event/drdaniel.jpg', artist:'', event:'', w:1333, h:2000, t:'candid', alt:'Smiling man in a green jacket among blurred guests at a COSDENT event' }
+        { f:'drdaniel.jpg', src:'images/event/drdaniel.jpg', artist:'', event:'Dr. Daniel', w:1333, h:2000, t:'candid', alt:'Smiling man in a green jacket among blurred guests at a COSDENT event' }
       ]},
     { id: 'bw', title: 'Black & White', folder: '', caption: 'ปี 2026 @cosdent', audio: 'audio/Song_505.mp3',
       blurb: 'Tuxedos, spotlights and long shadows. Contrast first, grain left in.',
