@@ -820,7 +820,7 @@ function homeView() {
   </section>
   <section class="wrap section" style="padding-top:0">
     <div class="vt rv">
-      <div class="vt-head"><div><h2 class="h-l">Editor</h2><p>Video edits: A-roll and storytelling.</p></div><a class="btn btn-light" href="#editor">View all edits</a></div>
+      <div class="vt-head"><div><h2 class="h-l">Editor</h2><p>Video edits: A-roll, storytelling and transition.</p></div><a class="btn btn-light" href="#editor">View all edits</a></div>
       <div class="vt-row">${edClips.map(v => `<a class="vt-c" href="#editor" aria-label="Open ${esc(v.title)}"><img src="${esc(v.cover)}" alt="" loading="lazy"><span class="play" aria-hidden="true">${PLAY}</span><span class="t">${esc(v.title)}</span></a>`).join('')}</div>
     </div>
   </section>`;
