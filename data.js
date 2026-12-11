@@ -190,6 +190,12 @@ window.SITE = {
         { title: 'Storytelling 01', url: 'https://www.youtube.com/shorts/kYauhuUBqt0', cover: 'images/cover/cover-04.png', fb: 'images/ply/ply1.jpg' },
         { title: 'Storytelling 02', url: 'https://www.youtube.com/shorts/sBeK5mTBSk8', cover: 'images/cover/cover-05.png', fb: 'images/fah/fah1.jpg' },
         { title: 'Storytelling 03', url: 'https://www.youtube.com/shorts/FBRC4rA_XQo', cover: 'images/cover/cover-06.png', fb: 'images/prangfah/prangfah3.jpg' }
+      ] },
+      /* ยังไม่มีภาพปก: อัปโหลด cover-07/08/09.png ไว้ที่ images/cover/ ได้เลย ระหว่างนี้ใช้ภาพสำรอง fb */
+      { title: 'Transition', clips: [
+        { title: 'Transition 01', url: 'https://www.youtube.com/shorts/EbbsNidtlQo', cover: 'images/cover/cover-07.png', fb: 'images/faymay/faymay1.jpg' },
+        { title: 'Transition 02', url: 'https://www.youtube.com/shorts/V5QDzSrUjuE', cover: 'images/cover/cover-08.png', fb: 'images/faymay/faymay2.jpg' },
+        { title: 'Transition 03', url: 'https://www.youtube.com/shorts/aK84TTXojQw', cover: 'images/cover/cover-09.png', fb: 'images/faymay/faymay3.jpg' }
       ] }
     ],
     lead: 'รีทัชภาพ เกรดสี และตัดต่อวิดีโอสั้น ตั้งแต่ไฟล์ดิบจนถึงไฟล์ส่งมอบ',

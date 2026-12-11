@@ -116,8 +116,8 @@
       [/^Play slideshow: (.+)$/, (m, t) => `เล่นสไลด์โชว์: ${t(m[1])}`],
       [/^Open (.+) frames$/, (m, t) => `เปิดภาพ ${t(m[1])}`],
       [/^(\d+) years old$/, (m) => `อายุ ${m[1]} ปี`],
-      [/^Open (A-roll|Storytelling) (\d+)$/, (m) => `เปิด ${m[1]} ${m[2]}`],
-      [/^Play (A-roll|Storytelling) (\d+)$/, (m) => `เล่น ${m[1]} ${m[2]}`],
+      [/^Open (A-roll|Storytelling|Transition) (\d+)$/, (m) => `เปิด ${m[1]} ${m[2]}`],
+      [/^Play (A-roll|Storytelling|Transition) (\d+)$/, (m) => `เล่น ${m[1]} ${m[2]}`],
       [/^Open @(.+)$/, (m) => `เปิด @${m[1]}`],
       [/^Edit reel · (.+)$/, (m) => `รีลตัดต่อ · ${m[1]}`]
     ]
