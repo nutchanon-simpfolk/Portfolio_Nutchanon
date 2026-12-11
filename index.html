@@ -815,12 +815,12 @@ function homeView() {
     <div class="hh-photo">${photo}</div>
   </section>
   <section class="wrap section">
-    <div class="sec-head rv"><div><p class="eyebrow">Selected work</p><h2 class="h-l" style="margin-top:6px">Photography</h2></div><a class="btn" href="#photographer">View all photos</a></div>
+    <div class="sec-head rv"><div><h2 class="h-l">Photography</h2></div><a class="btn" href="#photographer">View all photos</a></div>
     ${homePhotos ? `<div class="rv">${homePhotos}</div>` : `${RECORDS.some(r => r.audio) ? '<p class="mono" style="color:var(--mute);margin:-8px 0 14px">♪ Hover a record to play its track</p>' : ''}<div class="hrecs rv">${recCards}</div>`}
   </section>
   <section class="wrap section" style="padding-top:0">
     <div class="vt rv">
-      <div class="vt-head"><div><p class="eyebrow" style="color:#a1a1a6">Selected work</p><h2 class="h-l" style="margin-top:6px">Editor</h2><p>Video edits: A-roll and storytelling.</p></div><a class="btn btn-light" href="#editor">View all edits</a></div>
+      <div class="vt-head"><div><h2 class="h-l">Editor</h2><p>Video edits: A-roll and storytelling.</p></div><a class="btn btn-light" href="#editor">View all edits</a></div>
       <div class="vt-row">${edClips.map(v => `<a class="vt-c" href="#editor" aria-label="Open ${esc(v.title)}"><img src="${esc(v.cover)}" alt="" loading="lazy"><span class="play" aria-hidden="true">${PLAY}</span><span class="t">${esc(v.title)}</span></a>`).join('')}</div>
     </div>
   </section>`;
