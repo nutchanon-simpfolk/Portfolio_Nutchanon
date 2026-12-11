@@ -67,7 +67,8 @@
     'ไฟล์เพลงไม่พบ — ตรวจสอบไฟล์ในโฟลเดอร์ audio': 'Music file not found'
   };
   const TH = {
-    'Video': 'วิดีโอ', 'Videographer': 'วิดีโอ', 'Selected video work.': 'ผลงานวิดีโอคัดสรร', 'Now showing': 'กำลังแสดง', 'Open on YouTube': 'เปิดใน YouTube', 'Open on TikTok': 'เปิดใน TikTok',
+    'Video': 'วิดีโอ', 'Videographer': 'วิดีโอ', 'Video footage shot on wide and tight cameras, in vertical and horizontal formats, used to make both short-form and long-form clips.': 'ฟุตเทจวิดีโอที่ถ่าย กล้องกว้าง กล้องแคบ แนวตั้ง และแนวนอน ที่ใช้ในการทำคลิปวิดีโอสำหรับคลิปสั้นและคลิปยาว',
+    'Every clip is lit on location, adapted to the time available and the suitability of the space.': 'ทุกคลิปมีการจัดแสงตามหน้างานทุกครั้ง ตามระยะเวลา และความเหมาะสมของสถานที่', 'Now showing': 'กำลังแสดง', 'Open on YouTube': 'เปิดใน YouTube', 'Open on TikTok': 'เปิดใน TikTok',
     'Home': 'หน้าแรก', 'Info': 'ข้อมูล', 'Editor': 'ตัดต่อ', 'Photographer': 'ถ่ายภาพ', 'Photo': 'ภาพ', 'Other': 'อื่นๆ', 'Contact': 'ติดต่อ',
     'Hello, I’m': 'สวัสดี ผมคือ', 'Nickname · Simpfolk': 'ชื่อเล่น · ซิมโฟล์ค', 'Nutchanon Pumduang': 'ณัฐชนน พุ่มดวง', 'Content creator, Marketing': 'คอนเทนต์ครีเอเตอร์, การตลาด',
     'Full resume': 'ดูเรซูเม่ฉบับเต็ม', 'Selected work': 'ผลงานคัดสรร', 'Photography': 'การถ่ายภาพ', 'View all photos': 'ดูภาพทั้งหมด',
