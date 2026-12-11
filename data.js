@@ -70,8 +70,8 @@ window.SITE = {
     hard: [
       { group: 'Photography', items: ['Portrait', 'Candid', 'Studio lighting', 'Production'] },
       { group: 'Streaming', items: ['Switcher', 'Sound Engineer', 'Moderator'] },
-      { group: 'Software', items: ['CapCut', 'Premiere Pro', 'Photoshop', 'OBS'] },
-      { group: 'Equipment', items: ['Canon R5', 'Canon R8', 'Canon 5D Mark IV', 'Canon 800D', 'Nikon D6'] }
+      { group: 'Software', items: ['CapCut', 'Premiere Pro', 'Photoshop', 'OBS', 'Generative AI'] },
+      { group: 'Equipment', items: ['Canon R5', 'Canon R8', 'Canon 5D Mark IV', 'Canon 800D', 'Canon IXY', 'Nikon D6', { t: 'Film Camera', hl: true }]  /* hl = ชิปกรอบเขียวอ่อน */ }
     ],
     soft: [
       { title: 'Communication', detail: 'ตัวอย่างสั้น ๆ ที่แสดงว่าทำได้จริง' },

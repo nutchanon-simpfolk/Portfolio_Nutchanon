@@ -357,6 +357,7 @@ h1,h2,h3,p{margin:0}
 .r-ln:first-of-type{margin-top:0}
 .r-ln>span{flex:none;width:44px;font-size:12px;color:var(--mute)}
 .r-sk .chip{min-height:28px;padding:0 11px;font-size:13px}
+.chip-hl,.r-sk .chip-hl{background:color-mix(in srgb,var(--green) 13%,var(--surface-2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 55%,transparent);color:var(--fg)}
 @media (max-width:900px){.r-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.r-top{grid-template-columns:1fr}.r-photo{max-width:240px}.r-cols{grid-template-columns:1fr}}
 
@@ -865,7 +866,7 @@ function infoView() {
         </section>
         <section><h2 class="r-h">Experience</h2><div class="tl">${I.experience.filter(e => !e.side).map(e => `<div class="tl-i"><span class="tl-p">${esc(e.period)}</span><b>${esc(e.title || e.org)}</b>${e.title && e.org ? `<span>${esc(e.org)}</span>` : ''}${(e.groups || []).map(g => `<div class="tl-g"><b>${esc(g.h)}</b><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}${(e.points || []).map(p => `<span>${esc(p)}</span>`).join('')}${(e.links || []).length ? `<div class="tl-links">${e.links.map(l => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>`).join('')}</div></section>
         <section><h2 class="r-h">Skills</h2>
-          ${I.hard.map(h => `<div class="r-sk"><small>${esc(h.group)}</small>${h.lines ? h.lines.map(l => `<div class="r-ln"><span>${esc(l.label)}</span><div class="chips">${l.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('') : `<div class="chips">${h.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>`}</div>`).join('')}
+          ${I.hard.map(h => `<div class="r-sk"><small>${esc(h.group)}</small>${h.lines ? h.lines.map(l => `<div class="r-ln"><span>${esc(l.label)}</span><div class="chips">${l.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('') : `<div class="chips">${h.items.map(i => typeof i === 'object' ? `<span class="chip${i.hl ? ' chip-hl' : ''}">${esc(i.t)}</span>` : `<span class="chip">${esc(i)}</span>`).join('')}</div>`}</div>`).join('')}
         </section>
       </div>
     </article>
