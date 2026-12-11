@@ -703,6 +703,7 @@ const ROUTES = [
   { id: 'info', label: 'Info' },
   { id: 'editor', label: 'Editor' },
   { id: 'photographer', label: 'Photographer', short: 'Photo' },
+  { id: 'videographer', label: 'Video' },
   { id: 'other', label: 'Other' }
 ];
 const pick = (src, alt) => ({ src, alt });
@@ -1061,8 +1062,8 @@ function videographerView() {
   return `
   <section class="wrap page-head">
     <p class="eyebrow">Videographer</p>
-    <h1 class="h-xl" style="margin-top:10px">Wide<br>screen.</h1>
-    <p class="lead">One video up front. The walls light up with it.</p>
+    <h1 class="h-xl" style="margin-top:10px">Video</h1>
+    <p class="lead">Selected video work.</p>
   </section>
   <section class="wrap">
     <div class="cinema" id="cinema">
@@ -1070,25 +1071,26 @@ function videographerView() {
       <div class="screens" id="screens"></div>
       <div class="floor" aria-hidden="true"></div>
       <div class="cin-bar" id="cin-bar"></div>
-      <div class="tickets" id="tickets" role="list">${S.videos.map((v, i) => `<button class="ticket" role="listitem" type="button" data-v="${i}" aria-label="${esc(v.title)}"><img src="${esc(v.cover)}" alt="" loading="lazy"></button>`).join('')}</div>
+      <div class="tickets" id="tickets" role="list"${S.videos.length < 2 ? ' hidden' : ''}>${S.videos.map((v, i) => `<button class="ticket" role="listitem" type="button" data-v="${i}" aria-label="${esc(v.title)}"><img src="${esc(v.cover)}" alt="" loading="lazy"></button>`).join('')}</div>
     </div>
   </section>`;
 }
 function paintVideo(playing, manual) {
-  const N = S.videos.length, v = S.videos[vid], id = tiktokId(v.url);
+  const N = S.videos.length, v = S.videos[vid], yid = ytId(v.url), id = yid ? null : tiktokId(v.url), any = yid || id, solo = N === 1, site = yid ? 'YouTube' : 'TikTok';
   const pv = S.videos[(vid - 1 + N) % N], nx = S.videos[(vid + 1) % N];
   $('#ambient').style.backgroundImage = `url("${v.cover}")`;
+  $('#screens').style.cssText = solo ? 'display:flex;justify-content:center' : '';
   $('#screens').innerHTML = `
-    <button class="scr scr-s scr-l" type="button" data-vs="-1" aria-label="Previous clip: ${esc(pv.title)}"><img src="${esc(pv.cover)}" alt=""><span class="shine"></span><span class="sx-cap"><small>← Previous</small>${esc(pv.title)}</span></button>
-    <div class="scr scr-c${playing && id && !CARD ? ' emb' : ''}">
-      ${playing && id ? ttFrame(id, v.title)
+    ${solo ? '' : `<button class="scr scr-s scr-l" type="button" data-vs="-1" aria-label="Previous clip: ${esc(pv.title)}"><img src="${esc(pv.cover)}" alt=""><span class="shine"></span><span class="sx-cap"><small>← Previous</small>${esc(pv.title)}</span></button>`}
+    <div class="scr scr-c${playing && any && !CARD ? ' emb' : ''}">
+      ${playing && any ? (yid ? ytFrame(yid, v.title) : ttFrame(id, v.title))
         : `<img src="${esc(v.cover)}" alt="${esc(v.title)} cover"><span class="shine"></span>
            <button class="play" type="button" id="v-play" aria-label="Play ${esc(v.title)}" style="border:0;cursor:pointer">${PLAY}</button>
-           ${manual && !id ? '<p class="note">ยังไม่ได้ใส่ลิงก์ TikTok ของคลิปนี้ (ใส่ที่ data.js)</p>' : ''}`}
+           ${manual && !any ? '<p class="note">ยังไม่ได้ใส่ลิงก์ของคลิปนี้ (ใส่ที่ data.js)</p>' : ''}`}
     </div>
-    <button class="scr scr-s scr-r" type="button" data-vs="1" aria-label="Next clip: ${esc(nx.title)}"><img src="${esc(nx.cover)}" alt=""><span class="shine"></span><span class="sx-cap"><small>Next →</small>${esc(nx.title)}</span></button>`;
-  $('#cin-bar').innerHTML = `<div><span class="mono">Now showing · ${pad(vid + 1)} / ${pad(S.videos.length)}</span><h2>${esc(v.title)}</h2></div>
-    <div class="rec-ctrl" style="margin:0"><button class="round" type="button" data-vs="-1" aria-label="Previous video" style="background:#1c1c1e;border-color:#333;color:#f5f5f7">${ARR_L}</button><button class="round" type="button" data-vs="1" aria-label="Next video" style="background:#1c1c1e;border-color:#333;color:#f5f5f7">${ARR_R}</button>${v.url ? `<a class="btn btn-light" target="_blank" rel="noopener" href="${esc(v.url)}">Open on TikTok</a>` : ''}</div>`;
+    ${solo ? '' : `<button class="scr scr-s scr-r" type="button" data-vs="1" aria-label="Next clip: ${esc(nx.title)}"><img src="${esc(nx.cover)}" alt=""><span class="shine"></span><span class="sx-cap"><small>Next →</small>${esc(nx.title)}</span></button>`}`;
+  $('#cin-bar').innerHTML = `<div><span class="mono">${solo ? 'Now showing' : `Now showing · ${pad(vid + 1)} / ${pad(S.videos.length)}`}</span><h2>${esc(v.title)}</h2></div>
+    <div class="rec-ctrl" style="margin:0">${solo ? '' : `<button class="round" type="button" data-vs="-1" aria-label="Previous video" style="background:#1c1c1e;border-color:#333;color:#f5f5f7">${ARR_L}</button><button class="round" type="button" data-vs="1" aria-label="Next video" style="background:#1c1c1e;border-color:#333;color:#f5f5f7">${ARR_R}</button>`}${v.url ? `<a class="btn btn-light" target="_blank" rel="noopener" href="${esc(v.url)}">Open on ${site}</a>` : ''}</div>`;
   document.querySelectorAll('.ticket').forEach((t, i) => { if (i === vid) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
 }
 function bindVideographer() {

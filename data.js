@@ -163,16 +163,7 @@ window.SITE = {
      url = ลิงก์ TikTok แบบเต็ม (…/video/ตัวเลข)   cover = รูปปก (วางไว้ใน images/video/ ได้)
      ตอนนี้เป็น mock-up: ใช้รูปถ่ายเป็นปกชั่วคราวและยังไม่มีลิงก์ */
   videos: [
-    { title: 'Video 01', url: 'https://www.tiktok.com/@scrumpgelateria/video/7598813310141713672', cover: 'images/cover/cover-01.png', fb: 'images/luna/luna1.jpg' },
-    { title: 'Video 02', url: '', cover: 'images/ply/ply1.jpg' },
-    { title: 'Video 03', url: '', cover: 'images/prangfah/prangfah1.jpg' },
-    { title: 'Video 04', url: '', cover: 'images/luna/luna5.jpg' },
-    { title: 'Video 05', url: '', cover: 'images/luna/luna2.jpg' },
-    { title: 'Video 06', url: '', cover: 'images/chompoo/chompoo2.jpg' },
-    { title: 'Video 07', url: '', cover: 'images/prangfah/prangfah3.jpg' },
-    { title: 'Video 08', url: '', cover: 'images/ply/ply2.jpg' },
-    { title: 'Video 09', url: '', cover: 'images/prangfah/prangfah2.jpg' },
-    { title: 'Video 10', url: '', cover: 'images/prangfah/prangfah5.jpg' }
+    { title: 'Video 01', url: 'https://www.youtube.com/shorts/Fy3lUv8tlQw', cover: 'images/cover/cover-10.png', fb: 'images/faymay/faymay6.jpg' }  /* ยังไม่มีภาพปก: อัปโหลด cover-10.png ไว้ที่ images/cover/ */
   ],
 
   /* ---------- หน้า Editor ---------- */

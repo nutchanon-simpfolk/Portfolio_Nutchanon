@@ -67,6 +67,7 @@
     'ไฟล์เพลงไม่พบ — ตรวจสอบไฟล์ในโฟลเดอร์ audio': 'Music file not found'
   };
   const TH = {
+    'Video': 'วิดีโอ', 'Videographer': 'วิดีโอ', 'Selected video work.': 'ผลงานวิดีโอคัดสรร', 'Now showing': 'กำลังแสดง', 'Open on YouTube': 'เปิดใน YouTube', 'Open on TikTok': 'เปิดใน TikTok',
     'Home': 'หน้าแรก', 'Info': 'ข้อมูล', 'Editor': 'ตัดต่อ', 'Photographer': 'ถ่ายภาพ', 'Photo': 'ภาพ', 'Other': 'อื่นๆ', 'Contact': 'ติดต่อ',
     'Hello, I’m': 'สวัสดี ผมคือ', 'Nickname · Simpfolk': 'ชื่อเล่น · ซิมโฟล์ค', 'Nutchanon Pumduang': 'ณัฐชนน พุ่มดวง', 'Content creator, Marketing': 'คอนเทนต์ครีเอเตอร์, การตลาด',
     'Full resume': 'ดูเรซูเม่ฉบับเต็ม', 'Selected work': 'ผลงานคัดสรร', 'Photography': 'การถ่ายภาพ', 'View all photos': 'ดูภาพทั้งหมด',
