@@ -904,8 +904,7 @@ const ARR_D = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
 function photographerView() {
   return `
   <section class="wrap page-head">
-    <p class="eyebrow">Photographer</p>
-    <h1 class="h-xl" style="margin-top:10px">Frames,<br>on record.</h1>
+    <div class="sec-head"><h1 class="h-l">Photographer</h1></div>
     <p class="lead">กด Artist เพื่อดูผลงานแยกตามศิลปิน หรือสลับ Color mode เพื่อดูแยกภาพสี/ขาวดำ</p>
   </section>
   <div class="px-bar"><div class="wrap px-bar-in">
@@ -1063,8 +1062,7 @@ const tiktokId = u => { const m = /\/video\/(\d+)/.exec(u || ''); return m && m[
 function videographerView() {
   return `
   <section class="wrap page-head">
-    <p class="eyebrow">Videographer</p>
-    <h1 class="h-xl" style="margin-top:10px">Video</h1>
+    <div class="sec-head"><h1 class="h-l">Video</h1></div>
     <p class="lead" style="max-width:780px">Video footage shot on wide and tight cameras, in vertical and horizontal formats, used to make both short-form and long-form clips.</p>
     <p class="lead" style="max-width:780px;margin-top:10px;font-size:clamp(15px,1.5vw,18px)">Every clip is lit on location, adapted to the time available and the suitability of the space.</p>
   </section>
