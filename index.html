@@ -455,6 +455,8 @@ h1,h2,h3,p{margin:0}
 .scr-c .play{background:rgba(255,255,255,.9)}
 .scr-c .note{position:absolute;left:12px;right:12px;bottom:14px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);font-size:13px;line-height:1.35;text-align:center}
 .scr-c.emb{background:#000}
+.scr-c.wide{height:auto;width:min(62vw,800px);aspect-ratio:16/9}
+@media (max-width:640px){.screens.has-wide{display:flex;justify-content:center}.screens.has-wide .scr-s{display:none}.scr-c.wide{width:100%}}
 .scr-c.emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .floor{height:46px;margin-inline:-8%;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.16),transparent 65%)}
 .cin-bar{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding-block:6px 4px}
@@ -1079,10 +1081,11 @@ function paintVideo(playing, manual) {
   const N = S.videos.length, v = S.videos[vid], yid = ytId(v.url), id = yid ? null : tiktokId(v.url), any = yid || id, solo = N === 1, site = yid ? 'YouTube' : 'TikTok';
   const pv = S.videos[(vid - 1 + N) % N], nx = S.videos[(vid + 1) % N];
   $('#ambient').style.backgroundImage = `url("${v.cover}")`;
+  $('#screens').className = 'screens' + (v.wide ? ' has-wide' : '');
   $('#screens').style.cssText = solo ? 'display:flex;justify-content:center' : '';
   $('#screens').innerHTML = `
     ${solo ? '' : `<button class="scr scr-s scr-l" type="button" data-vs="-1" aria-label="Previous clip: ${esc(pv.title)}"><img src="${esc(pv.cover)}" alt=""><span class="shine"></span><span class="sx-cap"><small>← Previous</small>${esc(pv.title)}</span></button>`}
-    <div class="scr scr-c${playing && any && !CARD ? ' emb' : ''}">
+    <div class="scr scr-c${v.wide ? ' wide' : ''}${playing && any && !CARD ? ' emb' : ''}">
       ${playing && any ? (yid ? ytFrame(yid, v.title) : ttFrame(id, v.title))
         : `<img src="${esc(v.cover)}" alt="${esc(v.title)} cover"><span class="shine"></span>
            <button class="play" type="button" id="v-play" aria-label="Play ${esc(v.title)}" style="border:0;cursor:pointer">${PLAY}</button>
