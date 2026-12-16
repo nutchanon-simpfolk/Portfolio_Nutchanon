@@ -1623,24 +1623,26 @@ addEventListener('hashchange', () => { lockId = null; recLeave(true); });
 addEventListener('hashchange', route);
 
 
-/* Align the bottom edges of the Step 03 and Step 04 heading frames */
+/* Align the actual bottom edges of heading 03 and heading 04 after layout settles */
 function alignKolLowerSteps(){
   const root=document.querySelector('.kol-workflow-matrix');
-  const left=root?.querySelector('.kol-workflow-column-left>.kol-matrix-step:nth-child(2)');
-  const right=root?.querySelector('.kol-workflow-column-right>.kol-matrix-step:nth-child(2)');
+  const left=root?.querySelector('.kol-workflow-column-left>.kol-matrix-step:nth-child(2) .kol-matrix-heading');
+  const right=root?.querySelector('.kol-workflow-column-right>.kol-matrix-step:nth-child(2) .kol-matrix-heading');
   if(!left||!right)return;
-  left.style.marginTop='0px'; right.style.marginTop='0px';
+  right.style.transform='none';
   if(innerWidth<=760)return;
-  const lh=left.querySelector('.kol-matrix-heading');
-  const rh=right.querySelector('.kol-matrix-heading');
-  if(!lh||!rh)return;
-  const delta=lh.getBoundingClientRect().bottom-rh.getBoundingClientRect().bottom;
-  if(Math.abs(delta)>1)right.style.marginTop=delta+'px';
+  const delta=left.getBoundingClientRect().bottom-right.getBoundingClientRect().bottom;
+  if(Math.abs(delta)>1)right.style.transform='translateY('+delta+'px)';
 }
-addEventListener('resize',()=>requestAnimationFrame(alignKolLowerSteps),{passive:true});
-addEventListener('load',()=>requestAnimationFrame(alignKolLowerSteps));
-document.addEventListener('hashchange',()=>requestAnimationFrame(()=>requestAnimationFrame(alignKolLowerSteps)));
-new MutationObserver(()=>requestAnimationFrame(()=>requestAnimationFrame(alignKolLowerSteps))).observe(document.getElementById('view'),{childList:true,subtree:true});
+function scheduleKolHeadingAlign(){
+  requestAnimationFrame(()=>requestAnimationFrame(alignKolLowerSteps));
+}
+addEventListener('resize',scheduleKolHeadingAlign,{passive:true});
+addEventListener('load',scheduleKolHeadingAlign);
+addEventListener('hashchange',scheduleKolHeadingAlign);
+document.fonts?.ready.then(scheduleKolHeadingAlign);
+new MutationObserver(scheduleKolHeadingAlign).observe(document.getElementById('view'),{childList:true,subtree:true});
+document.addEventListener('load',e=>{if(e.target?.tagName==='IMG')scheduleKolHeadingAlign()},true);
 
 route();
 
