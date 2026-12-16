@@ -515,7 +515,9 @@ h1,h2,h3,p{margin:0}
 .big2 .feat ul{margin-top:8px}
 .feat-wide{min-height:0}
 .feat-wide ul{margin-top:8px}
-.r-soft{margin-top:30px}
+.r-skills{display:flex;flex-direction:column}
+.r-soft{margin-top:14px}
+.r-eq{margin-top:auto;padding-top:30px;margin-bottom:0}
 .r-pl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
 .r-pl li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.5;color:var(--mute)}
 .r-pl li::before{content:"";position:absolute;left:1px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--green)}
@@ -1128,9 +1130,10 @@ function infoView() {
           ${I.experience.some(e => e.side) ? `<div class="r-side"><h3 class="r-sub">Side work · งานเสริม</h3>${I.experience.filter(e => e.side).map(e => `<div class="r-si"><b>${esc(e.title || e.org)}</b><span class="tl-p">${esc(e.period)}</span>${(e.groups || []).length ? `<div class="tl-gs">${e.groups.map(g => `<div class="tl-g"><b>${esc(g.h)}</b><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}${(e.points || []).length ? `<div class="chips">${e.points.map(p => `<span class="chip">${esc(p)}</span>`).join('')}</div>` : ''}${(e.links || []).length ? `<div class="tl-links">${e.links.map(l => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>`).join('')}</div>` : ''}
         </section>
         <section><h2 class="r-h">Experience</h2><div class="tl">${I.experience.filter(e => !e.side).map(e => `<div class="tl-i"><span class="tl-p">${esc(e.period)}</span><b>${esc(e.title || e.org)}</b>${e.title && e.org ? `<span>${esc(e.org)}</span>` : ''}${(e.groups || []).map(g => `<div class="tl-g"><b>${esc(g.h)}</b><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}${(e.points || []).map(p => `<span>${esc(p)}</span>`).join('')}${(e.links || []).length ? `<div class="tl-links">${e.links.map(l => `<a class="btn btn-ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>`).join('')}</div></section>
-        <section><h2 class="r-h">Professional skills</h2>
-          ${I.hard.map(h => `<div class="r-sk"><small>${esc(h.group)}</small>${h.list ? `<ul class="r-pl">${h.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : h.lines ? h.lines.map(l => `<div class="r-ln"><span>${esc(l.label)}</span><div class="chips">${l.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('') : `<div class="chips">${h.items.map(i => typeof i === 'object' ? `<span class="chip${i.hl ? ' chip-hl' : ''}">${esc(i.t)}</span>` : `<span class="chip">${esc(i)}</span>`).join('')}</div>`}</div>`).join('')}
+        <section class="r-skills"><h2 class="r-h">Professional skills</h2>
+          ${I.hard.filter(h => h.group !== 'Equipment').map(h => `<div class="r-sk"><small>${esc(h.group)}</small>${h.list ? `<ul class="r-pl">${h.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : h.lines ? h.lines.map(l => `<div class="r-ln"><span>${esc(l.label)}</span><div class="chips">${l.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('') : `<div class="chips">${h.items.map(i => typeof i === 'object' ? `<span class="chip${i.hl ? ' chip-hl' : ''}">${esc(i.t)}</span>` : `<span class="chip">${esc(i)}</span>`).join('')}</div>`}</div>`).join('')}
         <div class="r-soft"><h2 class="r-h">Personal skills</h2><ul class="r-pl">${(I.soft || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+        ${I.hard.filter(h => h.group === 'Equipment').map(h => `<div class="r-sk r-eq"><small>${esc(h.group)}</small>${h.list ? `<ul class="r-pl">${h.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : h.lines ? h.lines.map(l => `<div class="r-ln"><span>${esc(l.label)}</span><div class="chips">${l.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('') : `<div class="chips">${h.items.map(i => typeof i === 'object' ? `<span class="chip${i.hl ? ' chip-hl' : ''}">${esc(i.t)}</span>` : `<span class="chip">${esc(i)}</span>`).join('')}</div>`}</div>`).join('')}
         </section>
       </div>
     </article>
