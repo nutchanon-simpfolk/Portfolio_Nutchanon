@@ -844,22 +844,30 @@ h1,h2,h3,p{margin:0}
 .kol-timeline-intro>p:last-child{margin-top:12px;color:var(--mute);line-height:1.7;font-size:16px}
 .kol-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);position:relative;align-items:stretch}
 .kol-timeline:before{content:"";position:absolute;top:23px;left:5%;right:5%;height:1px;background:var(--line)}
-.kol-timeline-item{position:relative;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
-.kol-timeline-marker{position:relative;z-index:1;width:46px;height:46px;border:1px solid var(--fg);border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.kol-timeline-item{position:relative;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:stretch;overflow-wrap:anywhere}
+.kol-timeline-marker{position:relative;z-index:1;width:46px;height:46px;flex:0 0 46px;border:1px solid var(--fg);border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;margin:0 0 22px}
 .kol-timeline-marker span{font:500 14px/1 var(--mono)}
-.kol-timeline-tag{font:10px/1.5 var(--mono);letter-spacing:.04em;color:var(--green);min-height:30px;overflow-wrap:anywhere}
-.kol-timeline-item h3{font-size:clamp(18px,1.7vw,23px);line-height:1.3;letter-spacing:-.025em;margin:7px 0 14px}
-.kol-timeline-question{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14px;font-weight:700;line-height:1.5;background:var(--surface);margin-bottom:12px}
-.kol-timeline-copy{font-size:13px;line-height:1.75;color:var(--mute);margin-bottom:18px}
-.kol-timeline-media{width:100%;margin-top:auto;border-radius:14px;overflow:hidden;background:var(--surface);aspect-ratio:4/3}
+.kol-timeline-tag{font:10px/1.5 var(--mono);letter-spacing:.04em;color:var(--green);min-height:30px;margin:0;overflow-wrap:anywhere}
+.kol-timeline-item h3{font-size:clamp(18px,1.7vw,23px);line-height:1.35;letter-spacing:-.025em;margin:7px 0 10px;overflow-wrap:anywhere}
+.kol-timeline-copy{font-size:13px;line-height:1.75;color:var(--mute);margin:0 0 18px;overflow-wrap:anywhere}
+.kol-timeline-media{width:100%;min-width:0;margin-top:auto;border-radius:14px;overflow:hidden;background:var(--surface);aspect-ratio:4/3}
 .kol-timeline-media img{width:100%;height:100%;display:block;object-fit:cover}
-.kol-timeline-data{display:grid;gap:9px;width:100%;margin-top:auto}
-.kol-timeline-data>div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
-.kol-timeline-data span{display:block;font:9px/1.5 var(--mono);color:var(--green);margin-bottom:6px}
-.kol-timeline-data b{display:block;font-size:13px;line-height:1.4}
-.kol-timeline-data p{font-size:12px;line-height:1.55;color:var(--mute);margin-top:5px}
+.kol-timeline-data{display:grid;grid-template-columns:1fr;gap:9px;width:100%;min-width:0;margin-top:auto}
+.kol-timeline-data>div{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);overflow-wrap:anywhere}
+.kol-timeline-data span{display:block;font:9px/1.5 var(--mono);color:var(--green);margin-bottom:6px;overflow-wrap:anywhere}
+.kol-timeline-data b{display:block;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.kol-timeline-data p{font-size:12px;line-height:1.55;color:var(--mute);margin-top:5px;overflow-wrap:anywhere}
 @media(max-width:900px){.kol-timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.kol-timeline:before{display:none}.kol-timeline-item h3{font-size:22px}}
-@media(max-width:560px){.kol-timeline{grid-template-columns:1fr;gap:30px}.kol-timeline-item{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;align-items:start}.kol-timeline-marker{grid-column:1;grid-row:1 / span 3;margin:0}.kol-timeline-tag,.kol-timeline-item h3,.kol-timeline-question,.kol-timeline-copy,.kol-timeline-media,.kol-timeline-data{grid-column:2}.kol-timeline-tag{min-height:0}.kol-timeline-item h3{margin:6px 0 12px}.kol-timeline-media,.kol-timeline-data{margin-top:0}.kol-timeline-copy{margin-bottom:14px}}
+@media(max-width:560px){
+ .kol-timeline{grid-template-columns:minmax(0,1fr);gap:28px}
+ .kol-timeline-item{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;align-items:start}
+ .kol-timeline-marker{grid-column:1;grid-row:1 / span 4;margin:0}
+ .kol-timeline-tag,.kol-timeline-item h3,.kol-timeline-copy,.kol-timeline-media,.kol-timeline-data{grid-column:2;min-width:0}
+ .kol-timeline-tag{min-height:0}
+ .kol-timeline-item h3{margin:6px 0 10px}
+ .kol-timeline-copy{margin-bottom:14px}
+ .kol-timeline-media,.kol-timeline-data{margin-top:0}
+}
 
 </style>
 </head>
@@ -1491,57 +1499,6 @@ function kolsView() {
         <div class="kol-timeline-marker"><span>01</span></div>
         <p class="kol-timeline-tag">RESEARCH &amp; INSIGHT</p>
         <h3>ทำความเข้าใจ Influencer</h3>
-        <div class="kol-timeline-question">เขาเป็นใคร และต้องการอะไร?</div>
-        <p class="kol-timeline-copy">พูดคุยเพื่อเข้าใจความต้องการ ปัญหา ความกังวล และผลลัพธ์ที่คาดหวัง พร้อมวิเคราะห์ไลฟ์สไตล์และบุคลิก</p>
-        <figure class="kol-timeline-media"><img src="images/kols/Kols-01.png" alt="ตัวอย่างการทำความเข้าใจ Influencer" loading="lazy"></figure>
-      </article>
-      <article class="kol-timeline-item rv">
-        <div class="kol-timeline-marker"><span>02</span></div>
-        <p class="kol-timeline-tag">CREATIVE STRATEGY</p>
-        <h3>วางแนวคิดคอนเทนต์</h3>
-        <div class="kol-timeline-question">เล่าเรื่องแบบไหนให้เหมาะกับแต่ละคน?</div>
-        <p class="kol-timeline-copy">คิดไอเดียให้เข้ากับตัวตนของ Influencer และเป้าหมายของแบรนด์ โดยเลือกวิธีสื่อสารให้เหมาะกับแต่ละวัตถุประสงค์</p>
-        <div class="kol-timeline-data">
-          <div><span>A / PAID MEDIA</span><b>คอนเทนต์เพื่อโฆษณา</b><p>สื่อสารจุดเด่นและกระตุ้นผลลัพธ์ของแคมเปญ</p></div>
-          <div><span>B / ORGANIC</span><b>คอนเทนต์บนช่อง Creator</b><p>เล่าเรื่องอย่างเป็นธรรมชาติ เข้ากับตัวตนของ Influencer</p></div>
-        </div>
-      </article>
-      <article class="kol-timeline-item rv">
-        <div class="kol-timeline-marker"><span>03</span></div>
-        <p class="kol-timeline-tag">BRIEFING &amp; COORDINATION</p>
-        <h3>บรีฟและประสานงาน</h3>
-        <div class="kol-timeline-question">ทำอย่างไรให้ทุกฝ่ายเห็นภาพเดียวกัน?</div>
-        <p class="kol-timeline-copy">จัดทำบรีฟให้ชัดเจน ทั้งแนวคิด เนื้อหา เงื่อนไข และรายละเอียดการผลิต พร้อมประสานงานกับ Influencer และทีมที่เกี่ยวข้อง</p>
-        <figure class="kol-timeline-media"><img src="images/kols/Kols-02.png" alt="ตัวอย่างการบรีฟและประสานงาน" loading="lazy"></figure>
-      </article>
-      <article class="kol-timeline-item rv">
-        <div class="kol-timeline-marker"><span>04</span></div>
-        <p class="kol-timeline-tag">PHOTO DIRECTION</p>
-        <h3>กำหนดทิศทางภาพ</h3>
-        <div class="kol-timeline-question">ทำอย่างไรให้ภาพตรงกับคอนเซปต์?</div>
-        <p class="kol-timeline-copy">รวบรวม Reference กำหนด Mood &amp; Tone และประสานเรื่องท่าทาง การโพส และองค์ประกอบภาพให้สอดคล้องกับแบรนด์</p>
-        <figure class="kol-timeline-media"><img src="images/kols/Kols-04.jpg" alt="ตัวอย่างภาพตามทิศทางที่กำหนด" loading="lazy"></figure>
-      </article>
-    </div>
-  </section>
-`;
-}
-function otherView() {
-  const O = S.other;
-  return `
-  ${(O.films || []).length ? `<section class="wrap page-head">
-    <div class="sec-head rv"><h2 class="h-l">Short films</h2></div>
-    <div class="films">${O.films.map(f => { const id = ytId(f.url); return `<article class="film rv"><div class="film-v${id ? ' can-play' : ''}"${id ? ` data-yt="${id}" data-url="${esc(f.url)}" data-title="${esc(f.title)}" role="button" tabindex="0" aria-label="Play ${esc(f.title)}"` : ''}>${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">${PLAY}</span>` : ''}</div><div class="film-b"><div class="chips">${(f.roles || []).map(r => `<span>${esc(r)}</span>`).join('')}</div><h3>${esc(f.title)}</h3><p><b>Detail</b> · ${esc(f.detail)}</p><p><b>Concept</b> · ${esc(f.concept)}</p></div></article>`; }).join('')}</div>
-  </section>` : ''}
-  <section class="wrap section"><div class="big2">
-    <div class="feat dark rv"><div><p class="eyebrow" style="color:#a1a1a6">01</p><h2 class="h-l" style="margin-top:6px">${esc(O.events.title)}</h2></div><p class="lead">${esc(O.events.lead)}</p><ul>${evList(O.events.list, O.events.items)}</ul></div>
-    ${O.workshops ? `<div class="feat gray rv"><div><p class="eyebrow">02</p><h2 class="h-l" style="margin-top:6px">${esc(O.workshops.title)}</h2></div><p class="lead">${esc(O.workshops.lead)}</p><ul>${evList(O.workshops.list)}</ul></div>` : ''}
-  </div></section>
-  <section class="wrap section" style="padding-top:0">
-    <div class="card rv" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
-      <div><h2 class="h-m">Have an event or a campaign brief?</h2><p style="color:var(--mute);margin-top:6px">Send the date, place and goal. We’ll reply with a plan.</p></div>
-      <a class="btn" href="#contact">Contact</a>
-    </div>
   </section>`;
 }
 
