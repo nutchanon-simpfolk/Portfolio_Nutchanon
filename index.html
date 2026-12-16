@@ -805,6 +805,15 @@ h1,h2,h3,p{margin:0}
  .kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo figcaption{font-size:5px}
 }
 
+
+/* Masonry workflow columns: step 04 follows step 02 without a tall empty grid row */
+.kol-workflow-matrix{display:block!important}
+.kol-workflow-matrix>.kol-workflow-heading{margin-bottom:clamp(28px,3vw,40px)}
+.kol-workflow-matrix .kol-workflow-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,3vw,42px);align-items:start}
+.kol-workflow-matrix .kol-workflow-column{display:flex;flex-direction:column;gap:clamp(28px,3vw,38px);min-width:0}
+.kol-workflow-matrix .kol-matrix-step{display:flex;flex-direction:column;align-items:stretch;gap:16px;min-width:0}
+@media(max-width:760px){.kol-workflow-matrix .kol-workflow-columns{grid-template-columns:1fr;row-gap:30px}.kol-workflow-matrix .kol-workflow-column{gap:30px}}
+
 </style>
 </head>
 <body>
@@ -1346,6 +1355,8 @@ function kolsView() {
       <p>จากการเข้าใจคน<br>สู่คอนเทนต์ที่ตอบโจทย์แบรนด์</p>
     </div>
 
+    <div class="kol-workflow-columns">
+      <div class="kol-workflow-column kol-workflow-column-left">
     <article class="kol-matrix-step rv">
       <div class="kol-matrix-heading">
         <div class="kol-flow-index"><span>01</span><p>RESEARCH &amp; INSIGHT</p></div>
@@ -1360,22 +1371,6 @@ function kolsView() {
         <p>พูดคุยเพื่อเข้าใจความต้องการ ปัญหา ความกังวล และผลลัพธ์ที่คาดหวัง พร้อมวิเคราะห์ไลฟ์สไตล์และบุคลิกก่อนเริ่มวางแนวคิดคอนเทนต์</p>
       </div>
     </article>
-
-    <article class="kol-matrix-step rv">
-      <div class="kol-matrix-heading">
-        <div class="kol-flow-index"><span>02</span><p>CREATIVE STRATEGY</p></div>
-        <h3>วางแนวคิดคอนเทนต์</h3>
-      </div>
-      <div class="kol-matrix-body">
-        <p class="kol-flow-question">เล่าเรื่องแบบไหนให้เหมาะกับแต่ละคน?</p>
-        <p>คิดไอเดียร่วมกับทีมให้เข้ากับตัวตนของ Influencer และเป้าหมายของแบรนด์ โดยแยกแนวทางตามวัตถุประสงค์ของคอนเทนต์</p>
-        <div class="kol-flow-types">
-          <div class="kol-type"><span class="mono">A / PAID MEDIA</span><h4>คอนเทนต์สำหรับโฆษณา</h4><p>สื่อสารจุดเด่นของแบรนด์และสินค้าให้ชัดเจน โดยคำนึงถึงเป้าหมายแคมเปญและการกระตุ้นยอดขาย</p></div>
-          <div class="kol-type"><span class="mono">B / ORGANIC CONTENT</span><h4>คอนเทนต์บนช่องทางของ Creator</h4><p>เล่าเรื่องให้เข้ากับบุคลิกและวิธีสื่อสารของ Influencer เพื่อให้แบรนด์อยู่ในคอนเทนต์อย่างเป็นธรรมชาติ</p></div>
-        </div>
-      </div>
-    </article>
-
     <article class="kol-matrix-step rv">
       <div class="kol-matrix-heading">
         <div class="kol-flow-index"><span>03</span><p>BRIEFING &amp; COORDINATION</p></div>
@@ -1390,7 +1385,22 @@ function kolsView() {
         <p>จัดทำบรีฟให้ชัดเจน ทั้งแนวคิด เนื้อหา เงื่อนไข และรายละเอียดการผลิต พร้อมประสานงานกับ Influencer และทีมที่เกี่ยวข้องตลอดกระบวนการ</p>
       </div>
     </article>
-
+      </div>
+      <div class="kol-workflow-column kol-workflow-column-right">
+    <article class="kol-matrix-step rv">
+      <div class="kol-matrix-heading">
+        <div class="kol-flow-index"><span>02</span><p>CREATIVE STRATEGY</p></div>
+        <h3>วางแนวคิดคอนเทนต์</h3>
+      </div>
+      <div class="kol-matrix-body">
+        <p class="kol-flow-question">เล่าเรื่องแบบไหนให้เหมาะกับแต่ละคน?</p>
+        <p>คิดไอเดียร่วมกับทีมให้เข้ากับตัวตนของ Influencer และเป้าหมายของแบรนด์ โดยแยกแนวทางตามวัตถุประสงค์ของคอนเทนต์</p>
+        <div class="kol-flow-types">
+          <div class="kol-type"><span class="mono">A / PAID MEDIA</span><h4>คอนเทนต์สำหรับโฆษณา</h4><p>สื่อสารจุดเด่นของแบรนด์และสินค้าให้ชัดเจน โดยคำนึงถึงเป้าหมายแคมเปญและการกระตุ้นยอดขาย</p></div>
+          <div class="kol-type"><span class="mono">B / ORGANIC CONTENT</span><h4>คอนเทนต์บนช่องทางของ Creator</h4><p>เล่าเรื่องให้เข้ากับบุคลิกและวิธีสื่อสารของ Influencer เพื่อให้แบรนด์อยู่ในคอนเทนต์อย่างเป็นธรรมชาติ</p></div>
+        </div>
+      </div>
+    </article>
     <article class="kol-matrix-step rv">
       <div class="kol-matrix-heading">
         <div class="kol-flow-index"><span>04</span><p>PHOTO DIRECTION</p></div>
@@ -1407,6 +1417,9 @@ function kolsView() {
         </div>
       </div>
     </article>
+      </div>
+    </div>
+
   </section>
 
   <section class="wrap section kol-project-intro" style="padding-top:0">
