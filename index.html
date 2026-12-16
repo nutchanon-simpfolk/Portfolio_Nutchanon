@@ -582,6 +582,23 @@ h1,h2,h3,p{margin:0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .feat.dark{background:var(--surface)}}
 :root[data-theme="dark"] .feat.dark{background:var(--surface)}
 
+/* KOLs workflow-first hierarchy */
+.kol-hero-simple{padding-bottom:clamp(28px,4vw,48px)}
+.kol-workflow-main{padding-top:clamp(28px,4vw,48px)!important}
+.kol-workflow-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.kol-workflow-heading .h-l{font-size:clamp(36px,6vw,68px);margin-top:8px}
+.kol-workflow-heading>p{font-size:clamp(16px,2vw,20px);line-height:1.5;color:var(--mute);text-align:right}
+.kol-steps-primary{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kol-steps-primary li{min-height:330px;padding:clamp(20px,2.5vw,32px);border:1px solid var(--line);border-radius:22px;gap:10px}
+.kol-steps-primary .n{font:500 clamp(34px,4vw,48px)/1 var(--mono);color:var(--fg);margin-bottom:4px}
+.kol-step-tag{font:10px/1.4 var(--mono);letter-spacing:.055em;color:var(--green);overflow-wrap:anywhere}
+.kol-steps-primary h3{font-size:clamp(20px,2.1vw,26px);line-height:1.25;letter-spacing:-.025em;margin-top:8px}
+.kol-steps-primary .kol-step-question{font-weight:600;color:var(--fg);font-size:15px;margin-top:4px}
+.kol-steps-primary p{font-size:15px;line-height:1.7}
+.kol-steps-primary li:before{content:"";display:block;height:3px;background:var(--fg);width:34px;border-radius:3px;order:9;margin-top:auto}
+@media(max-width:900px){.kol-steps-primary{grid-template-columns:repeat(2,minmax(0,1fr))}.kol-steps-primary li{min-height:270px}}
+@media(max-width:650px){.kol-workflow-heading{display:block}.kol-workflow-heading>p{text-align:left;margin-top:12px}.kol-steps-primary{grid-template-columns:1fr}.kol-steps-primary li{min-height:0;padding:24px}.kol-steps-primary li:before{margin-top:10px}.kol-steps-primary .n{font-size:34px}}
+
 /* contact + footer */
 .contact{padding-block:clamp(56px,8vw,112px);scroll-margin-top:110px}
 .contact .row{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:28px}
@@ -1192,51 +1209,61 @@ function evList(list, fallback) {
 }
 function kolsView() {
   const K = S.kols, P = K.project || {};
+  const stepNames = [
+    { title: 'ทำความเข้าใจ Influencer', tag: 'RESEARCH & INSIGHT', question: 'เขาเป็นใคร และต้องการอะไร?', output: 'ได้ข้อมูลความต้องการ ปัญหา ความกังวล และตัวตนของ Influencer ก่อนเริ่มคิดคอนเทนต์' },
+    { title: 'วางแนวคิดคอนเทนต์', tag: 'CREATIVE STRATEGY', question: 'เล่าเรื่องแบบไหนให้เหมาะ?', output: 'คิดไอเดียร่วมกับทีมให้เข้ากับแต่ละคน พร้อมแยกเป้าหมายคอนเทนต์สำหรับโฆษณาและโพสต์ทั่วไป' },
+    { title: 'บรีฟและประสานงาน', tag: 'BRIEFING & COORDINATION', question: 'ทำอย่างไรให้ทุกฝ่ายเห็นภาพเดียวกัน?', output: 'สรุปแนวทาง เนื้อหา เงื่อนไข และรายละเอียดการผลิต เพื่อให้ Influencer และทีมที่เกี่ยวข้องทำงานต่อได้ชัดเจน' },
+    { title: 'กำหนดทิศทางภาพ', tag: 'PHOTO DIRECTION', question: 'ภาพที่ออกมาต้องสื่อสารอะไร?', output: 'หา Reference วาง Mood & Tone และประสานงานเรื่องท่าทางกับองค์ประกอบภาพให้ตรงกับคอนเซปต์และแบรนด์' }
+  ];
   return `
-  <section class="wrap page-head kol-hero">
-    <p class="eyebrow rv">INFLUENCER COLLABORATION / CASE STUDY</p>
+  <section class="wrap page-head kol-hero kol-hero-simple">
+    <p class="eyebrow rv">CASE STUDY / COSDENT</p>
     <div class="kol-hero-grid">
       <div class="kol-hero-copy rv">
         <p class="kol-client">${esc(P.client || 'COSDENT')}</p>
-        <h1 class="h-l">${esc(P.title || 'Influencer Collaboration')}</h1>
-        <p class="lead" style="max-width:780px">${esc(P.summary || K.lead)}</p>
-        <div class="kol-meta"><span>ROLE · ${esc(P.role || 'Digital Marketing')}</span><span>FOCUS · ${esc(P.focus || 'Creative Strategy / Production')}</span></div>
+        <h1 class="h-l">Influencer<br>Collaboration</h1>
+        <p class="lead" style="max-width:780px">ขั้นตอนการทำงานร่วมกับ Influencer ตั้งแต่ทำความเข้าใจตัวตน วางแนวคิดคอนเทนต์ ไปจนถึงบรีฟและกำหนดทิศทางการผลิต</p>
+        <div class="kol-meta"><span>บทบาท · Digital Marketing</span><span>วางแผน · ครีเอทีฟ · ประสานงาน</span></div>
       </div>
-      <div class="kol-hero-visual rv" aria-label="Selected photography work">
-        <img src="images/event/drdaniel.jpg" alt="COSDENT event photography" loading="lazy">
-        <span class="kol-visual-note">CREATOR · CONTENT · BRAND</span>
+      <div class="kol-hero-visual rv" aria-label="ภาพประกอบจากพอร์ตโฟลิโอ">
+        <img src="images/event/drdaniel.jpg" alt="ภาพบรรยากาศงานในพอร์ตโฟลิโอ" loading="lazy">
+        <span class="kol-visual-note">INFLUENCER · CONTENT · BRAND</span>
       </div>
     </div>
+  </section>
+  <section class="wrap section kol-workflow-main" style="padding-top:0">
+    <div class="kol-workflow-heading rv">
+      <div><p class="eyebrow">MY WORKFLOW</p><h2 class="h-l">ขั้นตอนการทำงาน</h2></div>
+      <p>จากการทำความเข้าใจคน<br>สู่คอนเทนต์ที่ตอบโจทย์แบรนด์</p>
+    </div>
+    <ol class="kol-steps kol-steps-four kol-steps-primary">
+      ${stepNames.map((s, i) => `<li class="rv"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="kol-step-tag">${s.tag}</span><h3>${s.title}</h3><p class="kol-step-question">${s.question}</p><p>${s.output}</p></li>`).join('')}
+    </ol>
   </section>
   <section class="wrap section kol-project-intro" style="padding-top:0">
     <div class="kol-intro-label"><span class="mono">PROJECT OVERVIEW</span><span class="kol-rule"></span></div>
     <div class="kol-intro-grid">
-      <h2 class="h-m rv">From creator insight<br>to brand storytelling.</h2>
+      <h2 class="h-m rv">เริ่มจากคน<br>ก่อนคิดคอนเทนต์</h2>
       <p class="rv">${esc(P.overview || K.lead)}</p>
     </div>
   </section>
-  <section class="wrap section" style="padding-top:0">
-    <div class="sec-head rv"><div><p class="eyebrow">HOW THE WORK MOVES</p><h2 class="h-m" style="margin-top:6px">Workflow</h2></div><span class="mono">01 — 04</span></div>
-    <ol class="kol-steps kol-steps-four">${K.steps.map((s, i) => `<li class="rv"><span class="n">${String(i + 1).padStart(2, '0')}</span><b>${esc(s.t)}</b><p>${esc(s.d)}</p></li>`).join('')}</ol>
-  </section>
   <section class="wrap section kol-output" style="padding-top:0">
-    <div class="sec-head rv"><div><p class="eyebrow">CONTENT APPROACH</p><h2 class="h-m" style="margin-top:6px">One creator, different objectives.</h2></div></div>
+    <div class="sec-head rv"><div><p class="eyebrow">CONTENT APPROACH</p><h2 class="h-m" style="margin-top:6px">คอนเทนต์มีเป้าหมายต่างกัน</h2></div></div>
     <div class="kol-content-types">
-      <article class="kol-type rv"><span class="mono">A / PAID MEDIA</span><h3>Built to perform.</h3><p>วางแนวทางให้สื่อสารจุดเด่นของแบรนด์ได้ชัดเจน พร้อมเชื่อมโยงกับเป้าหมายแคมเปญและการกระตุ้นยอดขาย</p><span class="kol-type-foot">Campaign objective · Product message · Conversion</span></article>
-      <article class="kol-type rv"><span class="mono">B / ORGANIC CONTENT</span><h3>Made to feel natural.</h3><p>ออกแบบคอนเทนต์ให้เข้ากับบุคลิก ไลฟ์สไตล์ และภาษาที่ Influencer ใช้จริง เพื่อให้แบรนด์เป็นส่วนหนึ่งของเรื่องราวได้อย่างเป็นธรรมชาติ</p><span class="kol-type-foot">Creator voice · Engagement · Brand affinity</span></article>
+      <article class="kol-type rv"><span class="mono">A / PAID MEDIA</span><h3>คอนเทนต์สำหรับโฆษณา</h3><p>สื่อสารจุดเด่นของแบรนด์และสินค้าให้ชัดเจน โดยคำนึงถึงเป้าหมายแคมเปญและการกระตุ้นยอดขาย</p></article>
+      <article class="kol-type rv"><span class="mono">B / ORGANIC CONTENT</span><h3>คอนเทนต์บนช่องทางของ Creator</h3><p>เล่าเรื่องให้เข้ากับบุคลิกและวิธีสื่อสารของ Influencer เพื่อให้แบรนด์อยู่ในคอนเทนต์อย่างเป็นธรรมชาติ</p></article>
     </div>
   </section>
   <section class="wrap section kol-visual-work" style="padding-top:0">
-    <div class="sec-head rv"><div><p class="eyebrow">VISUAL DIRECTION & PRODUCTION</p><h2 class="h-m" style="margin-top:6px">From concept to camera.</h2><p class="kol-section-desc">ตัวอย่างงานภาพและบรรยากาศการผลิตที่สะท้อนการคิด Mood & Tone และการกำกับภาพ</p></div></div>
+    <div class="sec-head rv"><div><p class="eyebrow">VISUAL DIRECTION</p><h2 class="h-m" style="margin-top:6px">ตัวอย่างแนวทางงานภาพ</h2><p class="kol-section-desc">ภาพประกอบจากพอร์ตโฟลิโอ ใช้แสดงแนวทางการจัดภาพและการกำกับทิศทางภาพ ไม่ได้ระบุว่าเป็นชิ้นงานแคมเปญ COSDENT โดยตรง</p></div></div>
     <div class="kol-work-grid">
-      <figure class="kol-work-item kol-work-tall rv"><img src="images/luna/luna1.jpg" alt="Studio portrait with red backdrop" loading="lazy"><figcaption><span>01 / STUDIO</span><b>Mood & Tone</b><small>กำหนดทิศทางภาพให้สอดคล้องกับคาแรกเตอร์</small></figcaption></figure>
-      <figure class="kol-work-item kol-work-wide rv"><img src="images/prangfah/prangfah1.jpg" alt="Two creators posing in a studio" loading="lazy"><figcaption><span>02 / DIRECTION</span><b>Pose & Composition</b><small>สื่อสาร reference และแนวทางการโพสท่า</small></figcaption></figure>
-      <figure class="kol-work-item kol-work-small rv"><img src="images/event/drdaniel.jpg" alt="COSDENT event photography" loading="lazy"><figcaption><span>03 / ON LOCATION</span><b>Behind the Moments</b><small>เก็บภาพบรรยากาศและโมเมนต์ของงาน</small></figcaption></figure>
+      <figure class="kol-work-item kol-work-tall rv"><img src="images/luna/luna1.jpg" alt="ตัวอย่างภาพถ่ายบุคคลในสตูดิโอ" loading="lazy"><figcaption><span>01 / STUDIO</span><b>Mood & Tone</b><small>กำหนดบรรยากาศและบุคลิกของภาพ</small></figcaption></figure>
+      <figure class="kol-work-item kol-work-wide rv"><img src="images/prangfah/prangfah1.jpg" alt="ตัวอย่างการจัดองค์ประกอบและท่าทาง" loading="lazy"><figcaption><span>02 / DIRECTION</span><b>Pose & Composition</b><small>วางแนวทางการโพสและองค์ประกอบภาพ</small></figcaption></figure>
+      <figure class="kol-work-item kol-work-small rv"><img src="images/event/drdaniel.jpg" alt="ตัวอย่างภาพบรรยากาศงาน" loading="lazy"><figcaption><span>03 / ON LOCATION</span><b>Event Moments</b><small>เก็บบรรยากาศและโมเมนต์ของงาน</small></figcaption></figure>
     </div>
-    <p class="kol-note">หมายเหตุ: ภาพตัวอย่างแสดงแนวทางงานภาพและการผลิต ไม่ได้ระบุว่าเป็นชิ้นงานโฆษณา Paid Media หรือ Organic โดยตรง</p>
   </section>
   <section class="wrap section" style="padding-top:0">
-    <div class="sec-head rv"><div><p class="eyebrow">BACKGROUND</p><h2 class="h-m" style="margin-top:6px">Related experience</h2></div></div>
+    <div class="sec-head rv"><div><p class="eyebrow">BACKGROUND</p><h2 class="h-m" style="margin-top:6px">ประสบการณ์ที่เกี่ยวข้อง</h2></div></div>
     <div class="kol-roles">${K.roles.map(r => `<article class="kol-role rv">${r.org ? `<p class="eyebrow">${esc(r.period)}</p>` : ''}<h3>${esc(r.org || r.period)}</h3><span class="kol-pill">${esc(r.title)}${r.tag ? `<small>${esc(r.tag)}</small>` : ''}</span><ul>${r.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></article>`).join('')}</div>
   </section>`;
 }
