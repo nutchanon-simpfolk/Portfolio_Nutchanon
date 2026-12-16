@@ -6,6 +6,15 @@
    To change a translation or add a new sentence, edit the dictionaries below. */
 (() => {
   const EN = {
+    'จากการเข้าใจคน สู่คอนเทนต์ที่ตอบโจทย์แบรนด์': 'From understanding people to content that serves the brand',
+    'ทำความเข้าใจ Influencer': 'Understand the influencer',
+    'วางแนวคิดคอนเทนต์': 'Shape the content concept',
+    'บรีฟและประสานงาน': 'Brief and coordinate',
+    'กำหนดทิศทางภาพ': 'Set the photo direction',
+    'พูดคุยเพื่อเข้าใจความต้องการและตัวตนของ Influencer แต่ละราย': 'Talk through each influencer’s needs and personality',
+    'แยกแนวทางเป็น Paid Media และ Organic พร้อมเป้าหมายที่ชัดเจน': 'Split the approach into paid media and organic, with clear goals',
+    'ทำบรีฟและคุยเงื่อนไขการผลิตให้ทุกคนไปทิศทางเดียวกัน': 'Write the brief and agree on production terms so everyone moves in the same direction',
+    'หา Reference วางโทนภาพ และประสานการโพสท่าในสตูดิโอ': 'Find references, set the mood and tone, and coordinate studio poses',
     'แก้ปัญหาเฉพาะหน้าได้ดี': 'Solves problems on the spot',
     'พร้อมเรียนรู้สิ่งใหม่และตามทันกระแส': 'Ready to learn new things and keep up with trends',
     'สื่อสารและประสานงานกับผู้อื่น': 'Communicates and coordinates with others',
@@ -145,6 +154,7 @@
     'ฝึกงาน': 'Internship'
   };
   const TH = {
+    'View KOLs': 'ดูหน้า KOLs',
     'Influencer collaboration': 'การทำงานร่วมกับ Influencer',
     'Professional skills': 'ทักษะวิชาชีพ',
     'Personal skills': 'ทักษะส่วนบุคคล',

@@ -515,6 +515,19 @@ h1,h2,h3,p{margin:0}
 .big2 .feat ul{margin-top:8px}
 .feat-wide{min-height:0}
 .feat-wide ul{margin-top:8px}
+/* Home KOLs strip: condensed timeline */
+.hk-sub{margin-top:10px;font-size:clamp(16px,1.6vw,19px);color:var(--mute);font-weight:500}
+.hk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.hk::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.hk li{position:relative;padding-top:34px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.hk li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
+.hk li:first-child::before{background:var(--green)}
+.hk .n{font-size:13px;font-weight:700;color:var(--green);letter-spacing:.04em}
+.hk .tg{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--mute)}
+.hk b{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin-top:2px}
+.hk p{font-size:14px;line-height:1.55;color:var(--mute)}
+@media (max-width:900px){.hk{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.hk::before{display:none}.hk li::before{top:4px}.hk li{padding-top:32px}}
+@media (max-width:560px){.hk{grid-template-columns:1fr}}
 .r-skills{display:flex;flex-direction:column}
 .r-soft{margin-top:14px}
 .r-eq{margin-top:auto;padding-top:30px;margin-bottom:0}
@@ -1090,9 +1103,12 @@ function homeView() {
       <div class="vt-head"><div><h2 class="h-l">Editor</h2><p>Video edits: A-roll, storytelling and transition.</p></div><a class="btn btn-light" href="#editor">View all edits</a></div>
       <div class="vt-row">${edClips.map(v => `<a class="vt-c" href="#editor" aria-label="Open ${esc(v.title)}"><img src="${esc(v.cover)}" alt="" loading="lazy"><span class="play" aria-hidden="true">${PLAY}</span><span class="t">${esc(v.title)}</span></a>`).join('')}</div>
     </div>
+  </section>
+  <section class="wrap section" style="padding-top:0">
+    <div class="sec-head rv"><div><h2 class="h-l">KOLs</h2><p class="hk-sub">จากการเข้าใจคน สู่คอนเทนต์ที่ตอบโจทย์แบรนด์</p></div><a class="btn" href="#kols">View KOLs</a></div>
+    <ol class="hk"><li class="rv"><span class="n">01</span><span class="tg">RESEARCH &amp; INSIGHT</span><b>ทำความเข้าใจ Influencer</b><p>พูดคุยเพื่อเข้าใจความต้องการและตัวตนของ Influencer แต่ละราย</p></li><li class="rv"><span class="n">02</span><span class="tg">CREATIVE STRATEGY</span><b>วางแนวคิดคอนเทนต์</b><p>แยกแนวทางเป็น Paid Media และ Organic พร้อมเป้าหมายที่ชัดเจน</p></li><li class="rv"><span class="n">03</span><span class="tg">BRIEFING &amp; COORDINATION</span><b>บรีฟและประสานงาน</b><p>ทำบรีฟและคุยเงื่อนไขการผลิตให้ทุกคนไปทิศทางเดียวกัน</p></li><li class="rv"><span class="n">04</span><span class="tg">PHOTO DIRECTION</span><b>กำหนดทิศทางภาพ</b><p>หา Reference วางโทนภาพ และประสานการโพสท่าในสตูดิโอ</p></li></ol>
   </section>`;
 }
-
 function infoView() {
   const I = S.info, P = S.profile || {};
   const ex = [['editor', 'Editor', 'Retouch, grade, cut'], ['photographer', 'Photographer', 'Artists & portraits'], ['kols', 'KOLs', 'Influencer collaboration'], ['other', 'Other', 'Events & workshops']]
