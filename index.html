@@ -1623,22 +1623,17 @@ addEventListener('hashchange', () => { lockId = null; recLeave(true); });
 addEventListener('hashchange', route);
 
 
-/* Responsive alignment: measure the real nested columns and move the full step 04 without overriding reveal transforms */
+/* Align step 04 with step 03 by moving the whole step, including the title outside the frame */
 function alignKolLowerSteps(){
   const root=document.querySelector('.kol-workflow-matrix');
-  const leftStep=root?.querySelector('.kol-workflow-column-left>.kol-matrix-step:nth-child(2)');
+  const left=root?.querySelector('.kol-workflow-column-left>.kol-matrix-step:nth-child(2) .kol-matrix-heading');
   const rightStep=root?.querySelector('.kol-workflow-column-right>.kol-matrix-step:nth-child(2)');
-  const left=leftStep?.querySelector('.kol-matrix-heading');
   const right=rightStep?.querySelector('.kol-matrix-heading');
   if(!left||!rightStep||!right)return;
-  rightStep.style.position='';
-  rightStep.style.top='';
+  rightStep.style.transform='none';
   if(innerWidth<=760)return;
   const delta=left.getBoundingClientRect().bottom-right.getBoundingClientRect().bottom;
-  if(Math.abs(delta)>1){
-    rightStep.style.position='relative';
-    rightStep.style.top=delta+'px';
-  }
+  if(Math.abs(delta)>1)rightStep.style.transform='translateY('+delta+'px)';
 }
 function scheduleKolHeadingAlign(){
   requestAnimationFrame(()=>requestAnimationFrame(alignKolLowerSteps));
