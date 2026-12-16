@@ -527,7 +527,7 @@ h1,h2,h3,p{margin:0}
 .kol-hero-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 18%}
 .kol-hero-visual:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.5))}
 .kol-visual-note{position:absolute;z-index:1;bottom:20px;left:22px;color:white;font:11px var(--mono);letter-spacing:.08em}
-.kol-project-intro{border-top:1px solid var(--line);padding-top:20px!important;padding-bottom:20px!important;margin-top:0!important}
+.kol-project-intro{border-top:0;border-bottom:1px solid var(--line);padding-top:20px!important;padding-bottom:28px!important;margin-top:0!important}
 .kol-intro-label{display:flex;align-items:center;gap:18px;color:var(--mute)}
 .kol-rule{height:1px;flex:1;background:var(--line)}
 .kol-intro-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;margin-top:18px;align-items:start}
@@ -1409,7 +1409,7 @@ function kolsView() {
   </section>
 
     <section class="wrap section kol-project-intro" style="padding-top:0">
-    <div class="kol-intro-label"><span class="mono">PROJECT OVERVIEW</span><span class="kol-rule"></span></div>
+    <div class="kol-intro-label"><span class="mono">PROJECT OVERVIEW</span></div>
     <div class="kol-intro-grid">
       <h2 class="h-m rv">เริ่มจากคน<br>ก่อนคิดคอนเทนต์</h2>
       <p class="rv">${esc(P.overview || K.lead)}</p>
