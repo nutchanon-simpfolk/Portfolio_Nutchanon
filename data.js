@@ -223,7 +223,7 @@ window.SITE = {
     roles: [
       { period: '2025 – Now', org: 'COSDENT COMPANY LIMITED', title: 'Digital Marketing',
         items: ['วางแผนการสร้างคอนเทนต์ ให้สอดคล้องกับอินฟลูเอ็นเซอร์แต่ละคน', 'วางสตอรี่บอร์ดเสนอทีม', 'นำคอนเทนต์ที่มีกระแสมาปรับใช้ให้สอดคล้องกับแบรนด์', 'ติดตามข้อมูลหลังบ้านทั้งด้านออแกนิคและยิงโฆษณา (ads)'] },
-      { period: 'July – October 2024', org: 'Mainstand Creator (Thailand) Co., Ltd', title: 'Coordinator & Influencer Sourcing', tag: 'ฝึกงาน + ฟรีแลนซ์',
+      { period: 'July – October 2024', org: 'Mainstand Creator (Thailand) Co., Ltd', title: 'Coordinator & Influencer Sourcing', tag: 'ฝึกงาน',
         items: ['บริหารจัดการประสานงานและคัดเลือก Influencer', 'รวบรวมและจัดทำข้อมูล Influencer เพื่อใช้ในการวางแผนคอนเทนต์และประสานงานการผลิตงาน', 'ค้นหา Influencer ที่เหมาะสมกับแต่ละงาน และจัดทำพรีเซนเทชันเพื่อนำเสนอบริษัท', 'จัดทำรีพอร์ตสินค้าและผลลัพธ์หลังจบแคมเปญ', 'ประสานงานการจ่ายค่าตอบแทนให้ Influencer ตามรอบ'] }
     ]
   },
