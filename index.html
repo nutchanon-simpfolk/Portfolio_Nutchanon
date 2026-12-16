@@ -202,6 +202,8 @@ h1,h2,h3,p{margin:0}
 .nav-links a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1.5px;background:var(--fg)}
 .nav-end{display:flex;align-items:center;gap:8px}
 .nav-links .short{display:none}
+.ng{--ng:clamp(10px,1.6vw,18px);display:flex;align-items:center;gap:var(--ng)}
+.ng a+a::before{content:"";position:absolute;left:calc(var(--ng) / -2 - .5px);top:50%;width:1px;height:12px;margin-top:-6px;background:var(--line)}
 @media (max-width:480px){.nav-links .full{display:none}.nav-links .short{display:inline}}
 @media (max-width:760px){
   .nav-in{flex-wrap:wrap;height:auto;row-gap:0;padding-top:6px}
@@ -210,6 +212,7 @@ h1,h2,h3,p{margin:0}
   .nav-links{order:3;flex:0 0 100%;justify-content:space-between;gap:0;overflow-x:auto;scrollbar-width:none}
   .nav-links::-webkit-scrollbar{display:none}
   .nav-links a{padding:10px 4px;white-space:nowrap}
+  .ng{--ng:8px}
   .nav-links a[aria-current="page"]::after{bottom:4px}
 }
 
@@ -993,8 +996,8 @@ const ROUTES = [
   { id: 'home', label: 'Home' },
   { id: 'info', label: 'Info' },
   { id: 'editor', label: 'Editor' },
-  { id: 'photographer', label: 'Photographer', short: 'Photo' },
-  { id: 'videographer', label: 'Video' },
+  { id: 'photographer', label: 'Photographer', short: 'Photo', grp: 'media' },
+  { id: 'videographer', label: 'Video', grp: 'media' },
   { id: 'kols', label: 'KOLs' },
   { id: 'other', label: 'Other' }
 ];
@@ -1008,7 +1011,9 @@ const cover = {
 };
 
 /* ---------- shell: nav, menu, contact ---------- */
-$('#nav-links').innerHTML = ROUTES.map(r => `<a href="#${r.id}" data-r="${r.id}"><span class="full">${r.label}</span><span class="short">${r.short || r.label}</span></a>`).join('');
+/* routes sharing a `grp` sit together in one group (tighter spacing + a divider) but stay separate links */
+const navLink = r => `<a href="#${r.id}" data-r="${r.id}"><span class="full">${r.label}</span><span class="short">${r.short || r.label}</span></a>`;
+$('#nav-links').innerHTML = ROUTES.reduce((h, r, i) => !r.grp ? h + navLink(r) : (ROUTES[i - 1] && ROUTES[i - 1].grp === r.grp) ? h : h + `<span class="ng">${ROUTES.filter(x => x.grp === r.grp).map(navLink).join('')}</span>`, '');
 $('#email-text').textContent = S.contact.email;
 $('#mail-link').href = 'mailto:' + S.contact.email + '?subject=' + encodeURIComponent('Inquiry');
 const soc = [];
