@@ -6,6 +6,11 @@
    To change a translation or add a new sentence, edit the dictionaries below. */
 (() => {
   const EN = {
+    'แก้ปัญหาเฉพาะหน้าได้ดี': 'Solves problems on the spot',
+    'พร้อมเรียนรู้สิ่งใหม่และตามทันกระแส': 'Ready to learn new things and keep up with trends',
+    'สื่อสารและประสานงานกับผู้อื่น': 'Communicates and coordinates with others',
+    'คิดสร้างสรรค์ควบคู่กับการวิเคราะห์ข้อมูล': 'Thinks creatively alongside data analysis',
+    'จัดการเวลาและทำงานหลายอย่างได้': 'Manages time and handles several tasks at once',
     'วางแผนและพัฒนาแนวคิดคอนเทนต์ให้เหมาะสมกับภาพลักษณ์ของแบรนด์และเอกลักษณ์ของอินฟลูเอนเซอร์': 'Plan and develop content concepts that suit the brand image and each influencer’s identity',
     'จัดทำสตอรี่บอร์ดและนำเสนอแนวทางการผลิตคอนเทนต์': 'Create storyboards and present the content production approach',
     'วิเคราะห์กระแสและประยุกต์ใช้คอนเทนต์ที่กำลังได้รับความนิยมให้สอดคล้องกับแบรนด์และอินฟลูเอนเซอร์': 'Analyse trends and adapt popular content to fit the brand and influencers',
@@ -140,6 +145,8 @@
     'ฝึกงาน': 'Internship'
   };
   const TH = {
+    'Professional skills': 'ทักษะวิชาชีพ',
+    'Personal skills': 'ทักษะส่วนบุคคล',
     'July – October 2024 (Internship)': 'กรกฎาคม – ตุลาคม 2024 (Internship)',
     'Product': 'ถ่ายสินค้า',
     'Monitor': 'มอนิเตอร์จอ',
