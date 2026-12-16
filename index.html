@@ -814,6 +814,22 @@ h1,h2,h3,p{margin:0}
 .kol-workflow-matrix .kol-matrix-step{display:flex;flex-direction:column;align-items:stretch;gap:16px;min-width:0}
 @media(max-width:760px){.kol-workflow-matrix .kol-workflow-columns{grid-template-columns:1fr;row-gap:30px}.kol-workflow-matrix .kol-workflow-column{gap:30px}}
 
+/* KOL workflow refinements: straight polaroids, stronger emphasis, balanced lower cards */
+.kol-workflow-matrix .kol-matrix-image .kol-polaroid-one,
+.kol-workflow-matrix .kol-matrix-image .kol-polaroid-two,
+.kol-workflow-matrix .kol-matrix-image .kol-polaroid-one:hover,
+.kol-workflow-matrix .kol-matrix-image .kol-polaroid-two:hover{transform:none!important}
+.kol-workflow-matrix .kol-matrix-body .kol-flow-question{font-size:16px!important;font-weight:750!important;line-height:1.5}
+.kol-workflow-matrix .kol-matrix-body>p:not(.kol-flow-question){font-size:15px!important;line-height:1.75}
+.kol-workflow-matrix .kol-polaroid figcaption,
+.kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo figcaption{font-size:9px!important;font-weight:700;line-height:1.4;letter-spacing:.025em}
+@media(min-width:761px){
+ .kol-workflow-matrix .kol-workflow-column-left .kol-matrix-step:nth-child(2) .kol-matrix-body{min-height:clamp(680px,58vw,760px)}
+}
+@media(max-width:760px){
+ .kol-workflow-matrix .kol-workflow-column-left .kol-matrix-step:nth-child(2) .kol-matrix-body{min-height:0}
+}
+
 </style>
 </head>
 <body>
