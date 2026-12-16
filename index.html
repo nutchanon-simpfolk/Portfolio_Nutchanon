@@ -767,6 +767,44 @@ h1,h2,h3,p{margin:0}
 }
 @media(prefers-reduced-motion:reduce){#site-music{scroll-behavior:auto}}
 
+
+/* KOL workflow matrix: headings sit above their own content */
+.kol-workflow-matrix{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,3vw,42px);row-gap:clamp(30px,4vw,48px);align-items:start}
+.kol-workflow-matrix>.kol-workflow-heading{grid-column:1/-1;margin-bottom:0}
+.kol-workflow-matrix>.kol-matrix-step{display:flex;flex-direction:column;align-items:stretch;gap:16px;min-width:0}
+.kol-workflow-matrix .kol-matrix-heading{padding:0 4px}
+.kol-workflow-matrix .kol-matrix-heading .kol-flow-index{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.kol-workflow-matrix .kol-matrix-heading .kol-flow-index span{font:500 clamp(32px,3vw,44px)/1 var(--mono);letter-spacing:-.06em}
+.kol-workflow-matrix .kol-matrix-heading .kol-flow-index p{font:9px/1.5 var(--mono);letter-spacing:.06em;color:var(--green);overflow-wrap:anywhere}
+.kol-workflow-matrix .kol-matrix-heading h3{font-size:clamp(21px,2.2vw,30px);line-height:1.2;letter-spacing:-.035em}
+.kol-workflow-matrix .kol-matrix-body{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2vw,26px)}
+.kol-workflow-matrix .kol-matrix-body>p:not(.kol-flow-question){font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}
+.kol-workflow-matrix .kol-matrix-body .kol-flow-question{font-size:14px;line-height:1.5;font-weight:650;margin-top:12px}
+.kol-workflow-matrix .kol-matrix-image .kol-polaroid{width:min(100%,420px);margin:0 auto 18px;padding:9px;padding-bottom:32px}
+.kol-workflow-matrix .kol-matrix-image .kol-polaroid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.kol-workflow-matrix .kol-flow-types{grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.kol-workflow-matrix .kol-flow-types .kol-type{padding:14px;border-radius:12px;min-width:0}
+.kol-workflow-matrix .kol-flow-types .kol-type h4{font-size:clamp(15px,1.4vw,19px);line-height:1.25;margin-top:12px}
+.kol-workflow-matrix .kol-flow-types .kol-type p{font-size:12px;line-height:1.6;margin-top:8px}
+.kol-workflow-matrix .kol-flow-types .mono{font-size:9px;overflow-wrap:anywhere}
+.kol-workflow-matrix .kol-matrix-body>.kol-polaroid-grid{grid-template-areas:"ref ref ref" "photo1 photo2 photo3";grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;padding:4px 0 0;margin-top:18px}
+.kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo{width:100%;height:auto;min-height:0;padding:6px 6px 27px;transform:none}
+.kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo:nth-of-type(4){width:100%;height:auto;min-height:0;transform:rotate(2deg);z-index:1}
+.kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo img,.kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo:nth-of-type(4) img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo figcaption{font-size:6px;left:2px;right:2px;bottom:7px;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .kol-workflow-matrix{grid-template-columns:1fr;row-gap:30px}
+ .kol-workflow-matrix>.kol-workflow-heading{grid-column:1}
+ .kol-workflow-matrix .kol-matrix-heading h3{font-size:26px}
+ .kol-workflow-matrix .kol-matrix-body{padding:20px}
+}
+@media(max-width:560px){
+ .kol-workflow-matrix .kol-flow-types{grid-template-columns:1fr 1fr}
+ .kol-workflow-matrix .kol-polaroid-grid{gap:8px 5px}
+ .kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo{padding:5px 4px 25px}
+ .kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo figcaption{font-size:5px}
+}
+
 </style>
 </head>
 <body>
@@ -1308,57 +1346,65 @@ function kolsView() {
       <p>จากการเข้าใจคน<br>สู่คอนเทนต์ที่ตอบโจทย์แบรนด์</p>
     </div>
 
-    <article class="kol-flow-row rv">
-      <div class="kol-flow-copy">
+    <article class="kol-matrix-step rv">
+      <div class="kol-matrix-heading">
         <div class="kol-flow-index"><span>01</span><p>RESEARCH &amp; INSIGHT</p></div>
         <h3>ทำความเข้าใจ Influencer</h3>
+      </div>
+      <div class="kol-matrix-body kol-matrix-image">
+        <figure class="kol-polaroid kol-polaroid-one">
+          <img src="images/kols/Kols-01.png" alt="ภาพประกอบขั้นตอน Research & Insight" loading="lazy">
+          <figcaption>01 / RESEARCH &amp; INSIGHT</figcaption>
+        </figure>
         <p class="kol-flow-question">เขาเป็นใคร และต้องการอะไร?</p>
         <p>พูดคุยเพื่อเข้าใจความต้องการ ปัญหา ความกังวล และผลลัพธ์ที่คาดหวัง พร้อมวิเคราะห์ไลฟ์สไตล์และบุคลิกก่อนเริ่มวางแนวคิดคอนเทนต์</p>
       </div>
-      <figure class="kol-polaroid kol-polaroid-one">
-        <img src="images/kols/Kols-01.png" alt="ภาพประกอบขั้นตอน Research & Insight" loading="lazy">
-        <figcaption>01 / RESEARCH &amp; INSIGHT</figcaption>
-      </figure>
     </article>
 
-    <article class="kol-flow-row kol-flow-step-two rv">
-      <div class="kol-flow-copy">
+    <article class="kol-matrix-step rv">
+      <div class="kol-matrix-heading">
         <div class="kol-flow-index"><span>02</span><p>CREATIVE STRATEGY</p></div>
         <h3>วางแนวคิดคอนเทนต์</h3>
+      </div>
+      <div class="kol-matrix-body">
         <p class="kol-flow-question">เล่าเรื่องแบบไหนให้เหมาะกับแต่ละคน?</p>
         <p>คิดไอเดียร่วมกับทีมให้เข้ากับตัวตนของ Influencer และเป้าหมายของแบรนด์ โดยแยกแนวทางตามวัตถุประสงค์ของคอนเทนต์</p>
-      </div>
-      <div class="kol-flow-types">
-        <div class="kol-type"><span class="mono">A / PAID MEDIA</span><h4>คอนเทนต์สำหรับโฆษณา</h4><p>สื่อสารจุดเด่นของแบรนด์และสินค้าให้ชัดเจน โดยคำนึงถึงเป้าหมายแคมเปญและการกระตุ้นยอดขาย</p></div>
-        <div class="kol-type"><span class="mono">B / ORGANIC CONTENT</span><h4>คอนเทนต์บนช่องทางของ Creator</h4><p>เล่าเรื่องให้เข้ากับบุคลิกและวิธีสื่อสารของ Influencer เพื่อให้แบรนด์อยู่ในคอนเทนต์อย่างเป็นธรรมชาติ</p></div>
+        <div class="kol-flow-types">
+          <div class="kol-type"><span class="mono">A / PAID MEDIA</span><h4>คอนเทนต์สำหรับโฆษณา</h4><p>สื่อสารจุดเด่นของแบรนด์และสินค้าให้ชัดเจน โดยคำนึงถึงเป้าหมายแคมเปญและการกระตุ้นยอดขาย</p></div>
+          <div class="kol-type"><span class="mono">B / ORGANIC CONTENT</span><h4>คอนเทนต์บนช่องทางของ Creator</h4><p>เล่าเรื่องให้เข้ากับบุคลิกและวิธีสื่อสารของ Influencer เพื่อให้แบรนด์อยู่ในคอนเทนต์อย่างเป็นธรรมชาติ</p></div>
+        </div>
       </div>
     </article>
 
-    <article class="kol-flow-row kol-flow-reverse rv">
-      <figure class="kol-polaroid kol-polaroid-two">
-        <img src="images/kols/Kols-02.png" alt="ภาพประกอบขั้นตอน Briefing & Coordination" loading="lazy">
-        <figcaption>02 / BRIEFING &amp; COORDINATION</figcaption>
-      </figure>
-      <div class="kol-flow-copy">
+    <article class="kol-matrix-step rv">
+      <div class="kol-matrix-heading">
         <div class="kol-flow-index"><span>03</span><p>BRIEFING &amp; COORDINATION</p></div>
         <h3>บรีฟและประสานงาน</h3>
+      </div>
+      <div class="kol-matrix-body kol-matrix-image">
+        <figure class="kol-polaroid kol-polaroid-two">
+          <img src="images/kols/Kols-02.png" alt="ภาพประกอบขั้นตอน Briefing & Coordination" loading="lazy">
+          <figcaption>02 / BRIEFING &amp; COORDINATION</figcaption>
+        </figure>
         <p class="kol-flow-question">ทำอย่างไรให้ทุกฝ่ายเห็นภาพเดียวกัน?</p>
         <p>จัดทำบรีฟให้ชัดเจน ทั้งแนวคิด เนื้อหา เงื่อนไข และรายละเอียดการผลิต พร้อมประสานงานกับ Influencer และทีมที่เกี่ยวข้องตลอดกระบวนการ</p>
       </div>
     </article>
 
-    <article class="kol-flow-row kol-flow-reverse kol-flow-step-four rv">
-      <div class="kol-flow-copy">
+    <article class="kol-matrix-step rv">
+      <div class="kol-matrix-heading">
         <div class="kol-flow-index"><span>04</span><p>PHOTO DIRECTION</p></div>
         <h3>กำหนดทิศทางภาพ</h3>
+      </div>
+      <div class="kol-matrix-body">
         <p class="kol-flow-question">ทำอย่างไรให้ภาพสื่อสารคอนเซปต์ได้ตรงกัน?</p>
         <p>รวบรวม Reference กำหนด Mood &amp; Tone และประสานเรื่องท่าทาง การโพส และองค์ประกอบภาพ เพื่อให้ภาพที่ผลิตออกมาสอดคล้องกับคอนเซปต์และภาพลักษณ์ของแบรนด์</p>
-      </div>
-      <div class="kol-polaroid-grid">
-        <figure class="kol-direction-ref"><img src="images/kols/Kols-03.png" alt="Reference สำหรับ Mood & Tone" loading="lazy"><figcaption>03 / REF. MOOD &amp; TONE</figcaption></figure>
-        <figure class="kol-polaroid kol-polaroid-photo"><img src="images/kols/Kols-04.jpg" alt="ตัวอย่างภาพถ่าย 1" loading="lazy"><figcaption>04 / PHOTO DIRECTION</figcaption></figure>
-        <figure class="kol-polaroid kol-polaroid-photo"><img src="images/kols/Kols-05.jpg" alt="ตัวอย่างภาพถ่าย 2" loading="lazy"><figcaption>05 / POSE &amp; COMPOSITION</figcaption></figure>
-        <figure class="kol-polaroid kol-polaroid-photo"><img src="images/kols/Kols-06.jpg" alt="ตัวอย่างภาพถ่าย 3" loading="lazy"><figcaption>06 / FINAL VISUAL</figcaption></figure>
+        <div class="kol-polaroid-grid">
+          <figure class="kol-direction-ref"><img src="images/kols/Kols-03.png" alt="Reference สำหรับ Mood & Tone" loading="lazy"><figcaption>03 / REF. MOOD &amp; TONE</figcaption></figure>
+          <figure class="kol-polaroid kol-polaroid-photo"><img src="images/kols/Kols-04.jpg" alt="ตัวอย่างภาพถ่าย 1" loading="lazy"><figcaption>04 / PHOTO DIRECTION</figcaption></figure>
+          <figure class="kol-polaroid kol-polaroid-photo"><img src="images/kols/Kols-05.jpg" alt="ตัวอย่างภาพถ่าย 2" loading="lazy"><figcaption>05 / POSE &amp; COMPOSITION</figcaption></figure>
+          <figure class="kol-polaroid kol-polaroid-photo"><img src="images/kols/Kols-06.jpg" alt="ตัวอย่างภาพถ่าย 3" loading="lazy"><figcaption>06 / FINAL VISUAL</figcaption></figure>
+        </div>
       </div>
     </article>
   </section>
