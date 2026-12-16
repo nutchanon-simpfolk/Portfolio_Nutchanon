@@ -125,6 +125,7 @@
     'บทบาท · Digital Marketing': 'ROLE · DIGITAL MARKETING',
     'วางแผน · ครีเอทีฟ · ประสานงาน': 'STRATEGY · CREATIVE · COORDINATION',
     'ภาพ Prang & Fah จากพอร์ตโฟลิโอ': 'Prang & Fah portfolio image',
+    'ขั้นตอนการทำงาน': 'Workflow',
     'ประสบการณ์ที่เกี่ยวข้อง': 'Relevant Experience',
     'เริ่มจากคน': 'Start with people',
     'ก่อนคิดคอนเทนต์': 'before the content',
