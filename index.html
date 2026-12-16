@@ -826,6 +826,9 @@ h1,h2,h3,p{margin:0}
 /* Step 01: show the full original image and keep its frame centered */
 .kol-workflow-matrix .kol-workflow-column-left>.kol-matrix-step:first-child .kol-matrix-body.kol-matrix-image .kol-polaroid-one{width:min(100%,420px);margin-left:auto;margin-right:auto}
 .kol-workflow-matrix .kol-workflow-column-left>.kol-matrix-step:first-child .kol-matrix-body.kol-matrix-image .kol-polaroid-one img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+/* Keep the lower workflow headings 03 and 04 on the same horizontal line */
+.kol-workflow-matrix .kol-workflow-column-left>.kol-matrix-step:nth-child(2),
+.kol-workflow-matrix .kol-workflow-column-right>.kol-matrix-step:nth-child(2){margin-top:0}
 /* Restore the original natural card height for step 03 */
 
 </style>
@@ -1618,6 +1621,26 @@ addEventListener('scroll', () => {
 }, {passive:true});
 addEventListener('hashchange', () => { lockId = null; recLeave(true); });
 addEventListener('hashchange', route);
+
+
+/* Align workflow steps 03 and 04 after the first-row content has rendered */
+function alignKolLowerSteps(){
+  const root=document.querySelector('.kol-workflow-matrix');
+  const left=root?.querySelector('.kol-workflow-column-left>.kol-matrix-step:nth-child(2)');
+  const right=root?.querySelector('.kol-workflow-column-right>.kol-matrix-step:nth-child(2)');
+  if(!left||!right)return;
+  left.style.marginTop='0px'; right.style.marginTop='0px';
+  if(innerWidth<=760)return;
+  const lh=left.querySelector('.kol-matrix-heading');
+  const rh=right.querySelector('.kol-matrix-heading');
+  if(!lh||!rh)return;
+  const delta=lh.getBoundingClientRect().top-rh.getBoundingClientRect().top;
+  if(Math.abs(delta)>1){if(delta<0)left.style.marginTop=(-delta)+'px';else right.style.marginTop=delta+'px';}
+}
+addEventListener('resize',()=>requestAnimationFrame(alignKolLowerSteps),{passive:true});
+addEventListener('load',()=>requestAnimationFrame(alignKolLowerSteps));
+document.addEventListener('hashchange',()=>requestAnimationFrame(()=>requestAnimationFrame(alignKolLowerSteps)));
+new MutationObserver(()=>requestAnimationFrame(()=>requestAnimationFrame(alignKolLowerSteps))).observe(document.getElementById('view'),{childList:true,subtree:true});
 
 route();
 
