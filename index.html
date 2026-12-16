@@ -1351,7 +1351,6 @@ function kolsView() {
   const K = S.kols, P = K.project || {};
   return `
   <section class="wrap page-head kol-hero kol-hero-simple">
-    <p class="eyebrow rv">CASE STUDY / COSDENT</p>
     <div class="kol-hero-grid">
       <div class="kol-hero-copy rv">
         <p class="kol-client">${esc(P.client || 'COSDENT')}</p>
@@ -1366,7 +1365,20 @@ function kolsView() {
     </div>
   </section>
 
-  <section class="wrap section kol-story-flow kol-workflow-matrix" style="padding-top:0">
+    <section class="wrap section" style="padding-top:0">
+    <div class="sec-head rv"><div><p class="eyebrow">BACKGROUND</p><h2 class="h-m" style="margin-top:6px">ประสบการณ์ที่เกี่ยวข้อง</h2></div></div>
+    <div class="kol-roles">${K.roles.map(r => `<article class="kol-role rv">${r.org ? `<p class="eyebrow">${esc(r.period)}</p>` : ''}<h3>${esc(r.org || r.period)}</h3><span class="kol-pill">${esc(r.title)}${r.tag ? `<small>${esc(r.tag)}</small>` : ''}</span><ul>${r.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></article>`).join('')}</div>
+  </section>
+
+    <section class="wrap section kol-project-intro" style="padding-top:0">
+    <div class="kol-intro-label"><span class="mono">PROJECT OVERVIEW</span><span class="kol-rule"></span></div>
+    <div class="kol-intro-grid">
+      <h2 class="h-m rv">เริ่มจากคน<br>ก่อนคิดคอนเทนต์</h2>
+      <p class="rv">${esc(P.overview || K.lead)}</p>
+    </div>
+  </section>
+
+    <section class="wrap section kol-story-flow kol-workflow-matrix" style="padding-top:0">
     <div class="kol-workflow-heading rv">
       <div><p class="eyebrow">MY WORKFLOW</p><h2 class="h-l">ขั้นตอนการทำงาน</h2></div>
       <p>จากการเข้าใจคน<br>สู่คอนเทนต์ที่ตอบโจทย์แบรนด์</p>
@@ -1438,18 +1450,7 @@ function kolsView() {
     </div>
 
   </section>
-
-  <section class="wrap section kol-project-intro" style="padding-top:0">
-    <div class="kol-intro-label"><span class="mono">PROJECT OVERVIEW</span><span class="kol-rule"></span></div>
-    <div class="kol-intro-grid">
-      <h2 class="h-m rv">เริ่มจากคน<br>ก่อนคิดคอนเทนต์</h2>
-      <p class="rv">${esc(P.overview || K.lead)}</p>
-    </div>
-  </section>
-  <section class="wrap section" style="padding-top:0">
-    <div class="sec-head rv"><div><p class="eyebrow">BACKGROUND</p><h2 class="h-m" style="margin-top:6px">ประสบการณ์ที่เกี่ยวข้อง</h2></div></div>
-    <div class="kol-roles">${K.roles.map(r => `<article class="kol-role rv">${r.org ? `<p class="eyebrow">${esc(r.period)}</p>` : ''}<h3>${esc(r.org || r.period)}</h3><span class="kol-pill">${esc(r.title)}${r.tag ? `<small>${esc(r.tag)}</small>` : ''}</span><ul>${r.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></article>`).join('')}</div>
-  </section>`;
+`;
 }
 function otherView() {
   const O = S.other;
