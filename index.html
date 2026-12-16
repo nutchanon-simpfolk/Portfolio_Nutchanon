@@ -600,6 +600,43 @@ h1,h2,h3,p{margin:0}
 @media(max-width:650px){.kol-workflow-heading{display:block}.kol-workflow-heading>p{text-align:left;margin-top:12px}.kol-steps-primary{grid-template-columns:1fr}.kol-steps-primary li{min-height:0;padding:24px}.kol-steps-primary li:before{margin-top:10px}.kol-steps-primary .n{font-size:34px}}
 
 
+/* KOL workflow editorial matrix: four compact, easy-to-scan steps */
+.kol-workflow-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,42px);row-gap:clamp(28px,4vw,48px);align-items:start}
+.kol-workflow-matrix>.kol-workflow-heading{grid-column:1/-1;margin-bottom:-4px}
+.kol-workflow-matrix>.kol-flow-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.kol-workflow-matrix>.kol-flow-row .kol-flow-copy{padding:clamp(18px,2vw,28px);border-radius:18px}
+.kol-workflow-matrix .kol-flow-index{gap:9px;margin-bottom:16px}
+.kol-workflow-matrix .kol-flow-index span{font-size:clamp(32px,3vw,44px)}
+.kol-workflow-matrix .kol-flow-index p{font-size:9px}
+.kol-workflow-matrix .kol-flow-copy h3{font-size:clamp(20px,2vw,28px)}
+.kol-workflow-matrix .kol-flow-question{font-size:14px;margin-top:12px}
+.kol-workflow-matrix .kol-flow-copy>p:not(.kol-flow-question){font-size:14px;line-height:1.65}
+.kol-workflow-matrix>.kol-flow-row>.kol-polaroid{width:100%;padding:9px;padding-bottom:32px}
+.kol-workflow-matrix>.kol-flow-row.kol-flow-reverse .kol-flow-copy{grid-column:1;grid-row:1}
+.kol-workflow-matrix>.kol-flow-row.kol-flow-reverse>.kol-polaroid{grid-column:2;grid-row:1}
+.kol-workflow-matrix>.kol-flow-row.kol-flow-step-two{grid-template-columns:1fr}
+.kol-workflow-matrix>.kol-flow-row.kol-flow-step-two .kol-flow-types{grid-template-columns:1fr 1fr}
+.kol-workflow-matrix>.kol-flow-row.kol-flow-step-two .kol-type{padding:16px;border-radius:14px}
+.kol-workflow-matrix>.kol-flow-row.kol-flow-step-two .kol-flow-types .kol-type h4{font-size:18px;margin-top:14px}
+.kol-workflow-matrix>.kol-flow-row.kol-flow-step-four{grid-template-columns:1fr;gap:16px}
+.kol-workflow-matrix>.kol-flow-row.kol-flow-step-four .kol-flow-copy{grid-column:1;grid-row:1}
+.kol-workflow-matrix>.kol-flow-row.kol-flow-step-four .kol-polaroid-grid{grid-column:1;grid-row:2;grid-template-areas:"ref ref ref" "photo1 photo2 photo3";gap:10px 8px;padding:4px}
+.kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo:nth-of-type(4){width:100%;height:auto;min-height:0;transform:rotate(3deg)}
+.kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo:nth-of-type(4) img{height:auto;aspect-ratio:auto;object-fit:contain}
+@media(max-width:850px){
+ .kol-workflow-matrix{grid-template-columns:1fr;row-gap:30px}
+ .kol-workflow-matrix>.kol-workflow-heading{grid-column:1}
+ .kol-workflow-matrix>.kol-flow-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+ .kol-workflow-matrix>.kol-flow-row.kol-flow-step-two,.kol-workflow-matrix>.kol-flow-row.kol-flow-step-four{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .kol-workflow-matrix>.kol-flow-row,.kol-workflow-matrix>.kol-flow-row.kol-flow-reverse{grid-template-columns:1fr}
+ .kol-workflow-matrix>.kol-flow-row.kol-flow-reverse .kol-flow-copy,.kol-workflow-matrix>.kol-flow-row.kol-flow-reverse>.kol-polaroid{grid-column:1;grid-row:auto}
+ .kol-workflow-matrix>.kol-flow-row>.kol-polaroid{width:min(88%,390px)}
+ .kol-workflow-matrix>.kol-flow-row.kol-flow-step-two .kol-flow-types{grid-template-columns:1fr 1fr}
+ .kol-workflow-matrix>.kol-flow-row.kol-flow-step-four .kol-polaroid-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
 /* KOLs workflow story layout with tilted polaroid frames */
 .kol-story-flow{display:flex;flex-direction:column;gap:clamp(36px,4vw,56px)}
 .kol-flow-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,7vw,100px);align-items:center;min-width:0}
@@ -1265,7 +1302,7 @@ function kolsView() {
     </div>
   </section>
 
-  <section class="wrap section kol-story-flow" style="padding-top:0">
+  <section class="wrap section kol-story-flow kol-workflow-matrix" style="padding-top:0">
     <div class="kol-workflow-heading rv">
       <div><p class="eyebrow">MY WORKFLOW</p><h2 class="h-l">ขั้นตอนการทำงาน</h2></div>
       <p>จากการเข้าใจคน<br>สู่คอนเทนต์ที่ตอบโจทย์แบรนด์</p>
