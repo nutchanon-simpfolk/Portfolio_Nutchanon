@@ -617,7 +617,7 @@ h1,h2,h3,p{margin:0}
 .kol-polaroid-two{transform:rotate(-4deg)}
 .kol-flow-reverse{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
 .kol-flow-reverse .kol-flow-copy{grid-column:2;grid-row:1}
-.kol-flow-reverse .kol-polaroid{grid-column:1;grid-row:1}
+.kol-flow-reverse .kol-polaroid,.kol-flow-reverse .kol-polaroid-grid{grid-column:1;grid-row:1}
 .kol-flow-types{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
 .kol-flow-types .kol-type{min-height:100%;padding:clamp(18px,2.4vw,30px);border-radius:22px}
 .kol-flow-types .kol-type h4{font-size:clamp(20px,2.5vw,30px);line-height:1.15;letter-spacing:-.03em;margin-top:24px}
@@ -631,7 +631,7 @@ h1,h2,h3,p{margin:0}
 .kol-polaroid-photo:nth-child(3){transform:rotate(-3deg)}
 .kol-polaroid-photo:nth-child(4){transform:rotate(4deg)}
 .kol-flow-row .kol-type>.mono{font-size:10px;overflow-wrap:anywhere}
-@media(max-width:850px){.kol-flow-row,.kol-flow-reverse{grid-template-columns:1fr;gap:30px}.kol-flow-reverse .kol-flow-copy,.kol-flow-reverse .kol-polaroid{grid-column:auto;grid-row:auto}.kol-flow-copy{order:0}.kol-flow-row>.kol-polaroid,.kol-polaroid-grid{order:1}.kol-polaroid{width:min(78%,430px)}.kol-flow-types{grid-template-columns:1fr 1fr}.kol-polaroid-grid{padding:4px 8px}}
+@media(max-width:850px){.kol-flow-row,.kol-flow-reverse{grid-template-columns:1fr;gap:30px}.kol-flow-reverse .kol-flow-copy,.kol-flow-reverse .kol-polaroid,.kol-flow-reverse .kol-polaroid-grid{grid-column:auto;grid-row:auto}.kol-flow-copy{order:0}.kol-flow-row>.kol-polaroid,.kol-polaroid-grid{order:1}.kol-polaroid{width:min(78%,430px)}.kol-flow-types{grid-template-columns:1fr 1fr}.kol-polaroid-grid{padding:4px 8px}}
 @media(max-width:560px){.kol-story-flow{gap:54px}.kol-flow-copy{padding:24px 20px;border-radius:20px}.kol-flow-index{margin-bottom:18px}.kol-flow-index span{font-size:38px}.kol-flow-index p{font-size:9px}.kol-flow-copy h3{font-size:28px}.kol-flow-copy>p:not(.kol-flow-question){font-size:15px}.kol-flow-question{font-size:16px}.kol-polaroid{width:88%;padding:10px;padding-bottom:34px}.kol-flow-types{grid-template-columns:1fr}.kol-flow-types .kol-type{min-height:0;padding:22px}.kol-flow-types .kol-type h4{margin-top:16px}.kol-polaroid-grid{gap:14px 8px}.kol-polaroid-grid .kol-polaroid{width:100%;padding:7px;padding-bottom:26px}.kol-polaroid-ref{width:82%!important}.kol-polaroid-grid .kol-polaroid figcaption{font-size:6px}}
 
 /* contact + footer */
@@ -1306,7 +1306,7 @@ function kolsView() {
       </div>
     </article>
 
-    <article class="kol-flow-row kol-flow-step-four rv">
+    <article class="kol-flow-row kol-flow-reverse kol-flow-step-four rv">
       <div class="kol-flow-copy">
         <div class="kol-flow-index"><span>04</span><p>PHOTO DIRECTION</p></div>
         <h3>กำหนดทิศทางภาพ</h3>
