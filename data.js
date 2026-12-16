@@ -68,9 +68,9 @@ window.SITE = {
         ] }
     ],
     hard: [
-      { group: 'Photography', items: ['Portrait', 'Candid', 'Product', 'Production', 'Studio lighting'] },
-      { group: 'Streaming', items: ['Switcher', 'Sound Engineer', 'Monitor'] },
-      { group: 'Software', items: ['CapCut', 'Premiere Pro', 'Photoshop', 'OBS', 'Generative AI', 'Illustrator', 'Lightroom'] },
+      { group: 'Photography', list: true, items: ['Portrait', 'Candid', 'Product', 'Production', 'Studio lighting'] },
+      { group: 'Streaming', list: true, items: ['Switcher', 'Sound Engineer', 'Monitor'] },
+      { group: 'Software', list: true, items: ['CapCut', 'Premiere Pro', 'Photoshop', 'OBS', 'Generative AI', 'Illustrator', 'Lightroom'] },
       { group: 'Equipment', items: ['Canon R5', 'Canon R8', 'Canon 5D Mark IV', 'Canon 800D', 'Canon IXY', 'Nikon D6', { t: 'Film Camera', hl: true }]  /* hl = ชิปกรอบเขียวอ่อน */ }
     ],
     soft: ['แก้ปัญหาเฉพาะหน้าได้ดี', 'พร้อมเรียนรู้สิ่งใหม่และตามทันกระแส', 'สื่อสารและประสานงานกับผู้อื่น', 'คิดสร้างสรรค์ควบคู่กับการวิเคราะห์ข้อมูล', 'จัดการเวลาและทำงานหลายอย่างได้']
