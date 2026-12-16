@@ -109,7 +109,7 @@
     'Portrait': 'ถ่ายภาพบุคคล', 'Candid': 'ถ่ายบรรยากาศและเบื้องหลัง', 'Studio lighting': 'จัดแสง', 'Production': 'ถ่ายโปรดักชัน',
     'Streaming': 'สตรีมมิง', 'Switcher': 'ผู้ควบคุมการสลับภาพ', 'Sound Engineer': 'เจ้าหน้าที่เทคนิคเสียง', 'Moderator': 'โมเดอเรเตอร์',
     'Software': 'ซอฟต์แวร์', 'Equipment': 'อุปกรณ์',
-    'Explore the work': 'ดูผลงาน', 'Retouch, grade, cut': 'รีทัช เกรดสี ตัดต่อ', 'Artists & portraits': 'ศิลปินและภาพบุคคล', 'Events & KOL': 'อีเวนต์และ KOL',
+    'Explore the work': 'ดูผลงาน', 'Retouch, grade, cut': 'รีทัช เกรดสี ตัดต่อ', 'Artists & portraits': 'ศิลปินและภาพบุคคล', 'Events & workshops': 'อีเวนต์และเวิร์กชอป',
     'Video edits': 'งานตัดต่อวิดีโอ',
     'Workflow': 'ขั้นตอนการทำงาน', 'Ingest': 'นำเข้าไฟล์', 'Cull': 'คัดเลือก', 'Grade': 'เกรดสี', 'Deliver': 'ส่งมอบ',
     'Before / After': 'ก่อน / หลัง', 'Before': 'ก่อน', 'After': 'หลัง',
