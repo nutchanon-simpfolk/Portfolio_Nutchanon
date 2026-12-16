@@ -162,7 +162,7 @@
     'Product': 'ถ่ายสินค้า',
     'Monitor': 'มอนิเตอร์จอ',
     'Influencer sourcing': 'จัดหาอินฟลูเอนเซอร์',
-    'Video': 'วิดีโอ', 'Videographer': 'วิดีโอ', 'Video footage shot on wide and tight cameras, in vertical and horizontal formats, used to make both short-form and long-form clips.': 'ฟุตเทจวิดีโอที่ถ่าย กล้องกว้าง กล้องแคบ แนวตั้ง และแนวนอน ที่ใช้ในการทำคลิปวิดีโอสำหรับคลิปสั้นและคลิปยาว',
+    'Video': 'วิดีโอ', 'Videography': 'วิดีโอ', 'Videographer': 'วิดีโอ', 'Video footage shot on wide and tight cameras, in vertical and horizontal formats, used to make both short-form and long-form clips.': 'ฟุตเทจวิดีโอที่ถ่าย กล้องกว้าง กล้องแคบ แนวตั้ง และแนวนอน ที่ใช้ในการทำคลิปวิดีโอสำหรับคลิปสั้นและคลิปยาว',
     'Every clip is lit on location, adapted to the time available and the suitability of the space.': 'ทุกคลิปมีการจัดแสงตามหน้างานทุกครั้ง ตามระยะเวลา และความเหมาะสมของสถานที่', 'Now showing': 'กำลังแสดง', 'Open on YouTube': 'เปิดใน YouTube', 'Open on TikTok': 'เปิดใน TikTok',
     'Home': 'หน้าแรก', 'Info': 'ข้อมูล', 'Editor': 'ตัดต่อ', 'Photographer': 'ถ่ายภาพ', 'Photo': 'ภาพ', 'Other': 'อื่นๆ', 'Contact': 'ติดต่อ',
     'Hello, I’m': 'สวัสดี ผมคือ', 'Nickname · Simpfolk': 'ชื่อเล่น · ซิมโฟล์ค', 'Nutchanon Pumduang': 'ณัฐชนน พุ่มดวง',
