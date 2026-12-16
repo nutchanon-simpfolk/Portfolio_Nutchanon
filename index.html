@@ -823,6 +823,9 @@ h1,h2,h3,p{margin:0}
 .kol-workflow-matrix .kol-matrix-body>p:not(.kol-flow-question){font-size:15px!important;line-height:1.75}
 .kol-workflow-matrix .kol-polaroid figcaption,
 .kol-workflow-matrix .kol-polaroid-grid .kol-polaroid-photo figcaption{font-size:9px!important;font-weight:700;line-height:1.4;letter-spacing:.025em}
+/* Step 01: show the full original image and keep its frame centered */
+.kol-workflow-matrix .kol-workflow-column-left>.kol-matrix-step:first-child .kol-matrix-body.kol-matrix-image .kol-polaroid-one{width:min(100%,420px);margin-left:auto;margin-right:auto}
+.kol-workflow-matrix .kol-workflow-column-left>.kol-matrix-step:first-child .kol-matrix-body.kol-matrix-image .kol-polaroid-one img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 /* Restore the original natural card height for step 03 */
 
 </style>
