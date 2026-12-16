@@ -86,8 +86,7 @@
     'ปี 2026 @cosdent': '2026 @cosdent',
     'กำลังเล่น': 'Playing', 'หยุดเพลงแล้ว': 'Paused', 'พร้อมเล่น': 'Ready',
     'กด Play เพื่อเริ่มเพลง (เบราว์เซอร์บล็อก autoplay)': 'Press Play to start the music (the browser blocked autoplay)',
-    'ไฟล์เพลงไม่พบ — ตรวจสอบไฟล์ในโฟลเดอร์ audio': 'Music file not found'
-  };
+    'ไฟล์เพลงไม่พบ — ตรวจสอบไฟล์ในโฟลเดอร์ audio': 'Music file not found',
     /* KOLs case study — English */
     'ขั้นตอนการทำงานร่วมกับ Influencer ตั้งแต่ทำความเข้าใจตัวตน วางแนวคิดคอนเทนต์ ไปจนถึงบรีฟและกำหนดทิศทางการผลิต': 'Managing influencer collaborations from understanding each creator to developing content ideas, briefing, and guiding production.',
     'บทบาท · Digital Marketing': 'ROLE · DIGITAL MARKETING',
@@ -119,7 +118,8 @@
     'ค้นหา Influencer ที่เหมาะสมกับแต่ละงาน และจัดทำพรีเซนเทชันเพื่อนำเสนอบริษัท': 'Identify suitable influencers for each project and prepare presentations for internal review.',
     'จัดทำรีพอร์ตสินค้าและผลลัพธ์หลังจบแคมเปญ': 'Prepare product and performance reports after each campaign.',
     'ประสานงานการจ่ายค่าตอบแทนให้ Influencer ตามรอบ': 'Coordinate influencer payments according to schedule.',
-    'ฝึกงาน': 'Internship',
+    'ฝึกงาน': 'Internship'
+  };
   const TH = {
     'Influencer sourcing': 'จัดหาอินฟลูเอนเซอร์',
     'Video': 'วิดีโอ', 'Videographer': 'วิดีโอ', 'Video footage shot on wide and tight cameras, in vertical and horizontal formats, used to make both short-form and long-form clips.': 'ฟุตเทจวิดีโอที่ถ่าย กล้องกว้าง กล้องแคบ แนวตั้ง และแนวนอน ที่ใช้ในการทำคลิปวิดีโอสำหรับคลิปสั้นและคลิปยาว',
