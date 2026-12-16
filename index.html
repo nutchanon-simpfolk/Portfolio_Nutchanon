@@ -1707,11 +1707,13 @@ function alignKolLowerSteps(){
   const left=root?.querySelector('.kol-workflow-column-left>.kol-matrix-step:nth-child(2) .kol-matrix-heading');
   const rightStep=root?.querySelector('.kol-workflow-column-right>.kol-matrix-step:nth-child(2)');
   const right=rightStep?.querySelector('.kol-matrix-heading');
-  if(!left||!rightStep||!right)return;
+  if(!rightStep)return;
+  /* Use layout margin rather than transform so the next KOL section reserves the space. */
   rightStep.style.transform='none';
-  if(innerWidth<=760)return;
+  rightStep.style.marginTop='0px';
+  if(!left||!right||innerWidth<=760)return;
   const delta=left.getBoundingClientRect().bottom-right.getBoundingClientRect().bottom;
-  if(Math.abs(delta)>1)rightStep.style.transform='translateY('+delta+'px)';
+  if(delta>1)rightStep.style.marginTop=Math.ceil(delta)+'px';
 }
 function scheduleKolHeadingAlign(){
   requestAnimationFrame(()=>requestAnimationFrame(alignKolLowerSteps));
