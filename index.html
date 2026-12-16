@@ -1623,7 +1623,7 @@ addEventListener('hashchange', () => { lockId = null; recLeave(true); });
 addEventListener('hashchange', route);
 
 
-/* Align workflow steps 03 and 04 after the first-row content has rendered */
+/* Align the bottom edges of the Step 03 and Step 04 heading frames */
 function alignKolLowerSteps(){
   const root=document.querySelector('.kol-workflow-matrix');
   const left=root?.querySelector('.kol-workflow-column-left>.kol-matrix-step:nth-child(2)');
@@ -1634,8 +1634,8 @@ function alignKolLowerSteps(){
   const lh=left.querySelector('.kol-matrix-heading');
   const rh=right.querySelector('.kol-matrix-heading');
   if(!lh||!rh)return;
-  const delta=lh.getBoundingClientRect().top-rh.getBoundingClientRect().top;
-  if(Math.abs(delta)>1){if(delta<0)left.style.marginTop=(-delta)+'px';else right.style.marginTop=delta+'px';}
+  const delta=lh.getBoundingClientRect().bottom-rh.getBoundingClientRect().bottom;
+  if(Math.abs(delta)>1)right.style.marginTop=delta+'px';
 }
 addEventListener('resize',()=>requestAnimationFrame(alignKolLowerSteps),{passive:true});
 addEventListener('load',()=>requestAnimationFrame(alignKolLowerSteps));
