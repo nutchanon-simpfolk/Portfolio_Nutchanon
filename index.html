@@ -987,6 +987,7 @@ const cover = {
   editor: ALL.find(p => p.f === 'prangfah1.jpg') || ALL[0],
   photographer: ALL.find(p => p.f === 'ply1.jpg') || ALL[0],
   videographer: ALL.find(p => p.f === 'luna1.jpg') || ALL[0],
+  kols: ALL.find(p => p.f === 'prangfah2.jpg') || ALL[0],
   other: ALL.find(p => p.f === 'faymay4.jpg') || ALL[0]
 };
 
@@ -1094,7 +1095,7 @@ function homeView() {
 
 function infoView() {
   const I = S.info, P = S.profile || {};
-  const ex = [['editor', 'Editor', 'Retouch, grade, cut'], ['photographer', 'Photographer', 'Artists & portraits'], ['other', 'Other', 'Events & workshops']]
+  const ex = [['editor', 'Editor', 'Retouch, grade, cut'], ['photographer', 'Photographer', 'Artists & portraits'], ['kols', 'KOLs', 'Influencer collaboration'], ['other', 'Other', 'Events & workshops']]
     .map(([id, t, d]) => `<a class="ex rv" href="#${id}"><img src="${esc(cover[id].src)}" alt="" loading="lazy"><span><small>${esc(d)}</small><b>${t}</b></span><span class="plus" aria-hidden="true">+</span></a>`).join('');
   const photo = P.photo
     ? `<img src="${esc(P.photo)}" alt="Portrait of ${esc(P.fullName || S.name)}">`

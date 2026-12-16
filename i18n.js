@@ -145,6 +145,7 @@
     'ฝึกงาน': 'Internship'
   };
   const TH = {
+    'Influencer collaboration': 'การทำงานร่วมกับ Influencer',
     'Professional skills': 'ทักษะวิชาชีพ',
     'Personal skills': 'ทักษะส่วนบุคคล',
     'July – October 2024 (Internship)': 'กรกฎาคม – ตุลาคม 2024 (Internship)',
