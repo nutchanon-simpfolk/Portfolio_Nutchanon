@@ -629,7 +629,8 @@ h1,h2,h3,p{margin:0}
 .kol-polaroid-grid .kol-polaroid-photo{width:100%;min-width:0;max-width:none;margin:0;padding:8px 8px 30px;background:#f7f4ec;color:#242321;box-shadow:0 10px 24px rgba(0,0,0,.14);position:relative;transform:none;align-self:start}
 .kol-polaroid-grid .kol-polaroid-photo:nth-of-type(2){grid-area:photo1;transform:rotate(2deg)}
 .kol-polaroid-grid .kol-polaroid-photo:nth-of-type(3){grid-area:photo2;transform:rotate(-2deg)}
-.kol-polaroid-grid .kol-polaroid-photo:nth-of-type(4){grid-area:photo3;transform:rotate(2deg)}
+.kol-polaroid-grid .kol-polaroid-photo:nth-of-type(4){grid-area:photo3;position:relative;z-index:5;width:128%;max-width:none;transform:translate(24%,-14%) rotate(5deg);box-shadow:0 16px 32px rgba(0,0,0,.22)}
+@media(max-width:850px){.kol-polaroid-grid .kol-polaroid-photo:nth-of-type(4){width:112%;transform:translate(4%,-10%) rotate(4deg)}}
 .kol-polaroid-grid .kol-polaroid-photo img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain}
 .kol-polaroid-grid .kol-polaroid-photo figcaption{font-size:7px;bottom:8px;left:3px;right:3px;color:#57534c}
 .kol-flow-row .kol-type>.mono{font-size:10px;overflow-wrap:anywhere}
