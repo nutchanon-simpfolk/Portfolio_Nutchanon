@@ -6,6 +6,20 @@
    To change a translation or add a new sentence, edit the dictionaries below. */
 (() => {
   const EN = {
+    'ตั้งแต่คัดเลือกอินฟลูเอนเซอร์ ไปจนถึงวางแผนคอนเทนต์ ประสานงานการผลิต และติดตามผลหลังจบงาน': 'From selecting influencers to planning content, coordinating production and tracking the results once the work is done.',
+    'คัดเลือก': 'Select',
+    'ค้นหาและคัดเลือกอินฟลูเอนเซอร์ที่เหมาะกับงาน': 'Find and select influencers who suit the job',
+    'รวบรวมข้อมูล': 'Compile data',
+    'จัดทำข้อมูลอินฟลูเอนเซอร์ และพรีเซนต์เสนอบริษัท': 'Compile influencer profiles and present them to the company',
+    'วางแผนคอนเทนต์': 'Plan content',
+    'ออกแบบคอนเทนต์ให้เข้ากับแบรนด์และตัวอินฟลูเอนเซอร์ พร้อมสตอรี่บอร์ด': 'Shape content to fit the brand and the influencer, with a storyboard',
+    'ประสานงาน': 'Coordinate',
+    'ประสานงานการผลิตงาน': 'Coordinate the production',
+    'ติดตามผล': 'Track results',
+    'ติดตามผล Organic และ Paid Ads สรุปรีพอร์ต และทำจ่ายตามรอบ': 'Track organic and paid results, write the report and prepare payments each round',
+    'ฝึกงาน': 'Internship',
+    'บริหารจัดการประสานงาน คัดเลือก influencer': 'Manage coordination and select influencers',
+    'รวบรวมและจัดทำข้อมูล Influencer เพื่อใช้ในการวางแผนคอนเทนต์และประสานงานการผลิตงาน': 'Compile influencer data used to plan content and coordinate production',
     'คณะนิเทศศาสตร์ เอกมัลติมีเดีย มหาวิทยาลัยรังสิต เกียรตินิยม': 'Faculty of Communication Arts (Multimedia), Rangsit University, with honours',
     'มหาวิทยาลัยรังสิต': 'Rangsit University',
     'ครีเอทีฟ': 'Creative', 'ตัดต่อ': 'Editing', 'กราฟิก': 'Graphics',
@@ -75,6 +89,7 @@
     'ไฟล์เพลงไม่พบ — ตรวจสอบไฟล์ในโฟลเดอร์ audio': 'Music file not found'
   };
   const TH = {
+    'Influencer sourcing': 'จัดหาอินฟลูเอนเซอร์',
     'Video': 'วิดีโอ', 'Videographer': 'วิดีโอ', 'Video footage shot on wide and tight cameras, in vertical and horizontal formats, used to make both short-form and long-form clips.': 'ฟุตเทจวิดีโอที่ถ่าย กล้องกว้าง กล้องแคบ แนวตั้ง และแนวนอน ที่ใช้ในการทำคลิปวิดีโอสำหรับคลิปสั้นและคลิปยาว',
     'Every clip is lit on location, adapted to the time available and the suitability of the space.': 'ทุกคลิปมีการจัดแสงตามหน้างานทุกครั้ง ตามระยะเวลา และความเหมาะสมของสถานที่', 'Now showing': 'กำลังแสดง', 'Open on YouTube': 'เปิดใน YouTube', 'Open on TikTok': 'เปิดใน TikTok',
     'Home': 'หน้าแรก', 'Info': 'ข้อมูล', 'Editor': 'ตัดต่อ', 'Photographer': 'ถ่ายภาพ', 'Photo': 'ภาพ', 'Other': 'อื่นๆ', 'Contact': 'ติดต่อ',

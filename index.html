@@ -515,6 +515,23 @@ h1,h2,h3,p{margin:0}
 .big2 .feat ul{margin-top:8px}
 .feat-wide{min-height:0}
 .feat-wide ul{margin-top:8px}
+/* KOLs page: workflow steps + role cards */
+.kol-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kol-steps li{background:var(--surface);border-radius:20px;padding:20px 18px 24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.kol-steps .n{font-size:13px;font-weight:700;color:var(--green);letter-spacing:.04em}
+.kol-steps b{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.kol-steps p{font-size:14px;line-height:1.55;color:var(--mute)}
+.kol-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.kol-role{background:var(--surface);border-radius:var(--r);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:6px;min-width:0}
+.kol-role .eyebrow{font-size:13px}
+.kol-role h3{font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
+.kol-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin:8px 0 6px;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:600;background:var(--fg);color:var(--bg)}
+.kol-pill small{font-size:11px;font-weight:500;letter-spacing:.04em;opacity:.7}
+.kol-role ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column}
+.kol-role li{position:relative;padding:12px 0 12px 18px;border-top:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--mute)}
+.kol-role li::before{content:"";position:absolute;left:1px;top:1.15em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+@media (max-width:1000px){.kol-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.kol-steps li:last-child{grid-column:1/-1}.kol-roles{grid-template-columns:1fr}}
+@media (max-width:560px){.kol-steps{grid-template-columns:1fr}}
 @media (min-width:861px){.feat-wide{flex-direction:row;flex-wrap:wrap;align-items:flex-start;column-gap:48px}.feat-wide>div:first-child{flex:0 0 240px}.feat-wide .lead{flex:1 1 280px;margin:0}.feat-wide ul{flex:1 1 100%}}
 
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .feat.dark{background:var(--surface)}}
@@ -715,6 +732,7 @@ const ROUTES = [
   { id: 'editor', label: 'Editor' },
   { id: 'photographer', label: 'Photographer', short: 'Photo' },
   { id: 'videographer', label: 'Video' },
+  { id: 'kols', label: 'KOLs' },
   { id: 'other', label: 'Other' }
 ];
 const pick = (src, alt) => ({ src, alt });
@@ -1127,6 +1145,22 @@ function evList(list, fallback) {
   if (!(list && list.length)) return (fallback || []).map(i => `<li>${esc(i)}</li>`).join('');
   return [...list].sort((x, y) => String(y.date || '').localeCompare(String(x.date || ''))).map(e => `<li class="ev"><b>${esc(e.title)}</b>${(e.roles || []).length ? `<span class="ev-role"><small>ตำแหน่ง</small>${esc(e.roles.join(', '))}</span>` : ''}${e.label ? `<span>${esc(e.label)}</span>` : ''}${(e.details || []).length ? `<ul class="ev-d">${e.details.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</li>`).join('');
 }
+function kolsView() {
+  const K = S.kols;
+  return `
+  <section class="wrap page-head">
+    <div class="sec-head"><h1 class="h-l">KOLs</h1></div>
+    <p class="lead" style="max-width:780px">${esc(K.lead)}</p>
+  </section>
+  <section class="wrap section" style="padding-top:0">
+    <div class="sec-head rv"><h2 class="h-m">Workflow</h2></div>
+    <ol class="kol-steps">${K.steps.map((s, i) => `<li class="rv"><span class="n">${String(i + 1).padStart(2, '0')}</span><b>${esc(s.t)}</b><p>${esc(s.d)}</p></li>`).join('')}</ol>
+  </section>
+  <section class="wrap section" style="padding-top:0">
+    <div class="sec-head rv"><h2 class="h-m">Experience</h2></div>
+    <div class="kol-roles">${K.roles.map(r => `<article class="kol-role rv">${r.org ? `<p class="eyebrow">${esc(r.period)}</p>` : ''}<h3>${esc(r.org || r.period)}</h3><span class="kol-pill">${esc(r.title)}${r.tag ? `<small>${esc(r.tag)}</small>` : ''}</span><ul>${r.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></article>`).join('')}</div>
+  </section>`;
+}
 function otherView() {
   const O = S.other;
   return `
@@ -1155,7 +1189,7 @@ function route() {
   const id = (location.hash || '#home').slice(1);
   const r = ROUTES.some(x => x.id === id) ? id : 'home';
   if (autoIo) { autoIo.disconnect(); autoIo = null; }
-  view.innerHTML = { home: homeView, info: infoView, editor: editorView, photographer: photographerView, videographer: videographerView, other: otherView }[r]();
+  view.innerHTML = { home: homeView, info: infoView, editor: editorView, photographer: photographerView, videographer: videographerView, kols: kolsView, other: otherView }[r]();
   $('#contact').hidden = r === 'info'; /* on Info the contact details live inside the resume */
   if (r === 'info') document.querySelectorAll('[data-copy]').forEach(b => { const el = document.getElementById(b.dataset.copy); bindCopy(b, b.dataset.text || el.textContent, el); });
   if (r === 'editor') {
