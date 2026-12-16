@@ -895,6 +895,14 @@ h1,h2,h3,p{margin:0}
  .kol-timeline-copy{margin:0}
  .kol-timeline-media,.kol-timeline-data{margin-top:16px}
 }
+
+/* KOLs English text overflow guard */
+.kol-hero-copy,.kol-meta,.kol-meta>span,.kol-role,.kol-role h3,.kol-role .kol-pill,.kol-role li,
+.kol-intro-grid,.kol-intro-grid h2,.kol-intro-grid p,.kol-timeline-intro,.kol-timeline-item,
+.kol-timeline-tag,.kol-timeline-item h3,.kol-timeline-copy,.kol-timeline-data>div,
+.kol-timeline-data span,.kol-timeline-data b,.kol-timeline-data p{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;word-break:normal}
+.kol-role .kol-pill{display:inline-flex;flex-wrap:wrap;white-space:normal;line-height:1.45}
+.kol-timeline-data>div>*{min-width:0;max-width:100%}
 </style>
 </head>
 <body>
