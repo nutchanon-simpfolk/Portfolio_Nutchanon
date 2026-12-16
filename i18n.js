@@ -6,6 +6,25 @@
    To change a translation or add a new sentence, edit the dictionaries below. */
 (() => {
   const EN = {
+    'วางแผนและพัฒนาแนวคิดคอนเทนต์ให้เหมาะสมกับภาพลักษณ์ของแบรนด์และเอกลักษณ์ของอินฟลูเอนเซอร์': 'Plan and develop content concepts that suit the brand image and each influencer’s identity',
+    'จัดทำสตอรี่บอร์ดและนำเสนอแนวทางการผลิตคอนเทนต์': 'Create storyboards and present the content production approach',
+    'วิเคราะห์กระแสและประยุกต์ใช้คอนเทนต์ที่กำลังได้รับความนิยมให้สอดคล้องกับแบรนด์และอินฟลูเอนเซอร์': 'Analyse trends and adapt popular content to fit the brand and influencers',
+    'ติดตามและวิเคราะห์ผลการดำเนินงานของคอนเทนต์ ทั้งด้าน Organic Reach และโฆษณาแบบชำระเงิน (Paid Ads)': 'Track and analyse content performance, covering both organic reach and paid ads',
+    'วางแผนและผลิตวิดีโอทั้งรูปแบบ Long-form และ Short-form': 'Plan and produce videos in both long-form and short-form formats',
+    'กำหนดองค์ประกอบและทิศทางการนำเสนอของวิดีโอให้มีความสอดคล้องกัน': 'Define the composition and presentation direction so the videos stay consistent',
+    'จัดเตรียมแสง องค์ประกอบภาพ และกำกับท่าทางของแบบให้เหมาะสมกับแนวคิดการถ่ายทำ': 'Set up lighting and composition and direct the model’s poses to suit the shoot concept',
+    'คิดสร้างสรรค์แนวทางการนำเสนอและผลิตโพสต์ให้สอดคล้องกับวัตถุประสงค์ของแบรนด์': 'Develop creative presentation ideas and produce posts that match the brand’s objectives',
+    'ถ่ายทำวิดีโอรูปแบบ Long-form ภายในสตูดิโอเพื่อเผยแพร่': 'Shoot long-form videos in the studio for publishing',
+    'ควบคุมระบบไลฟ์สตรีม และสลับภาพจากกล้องหลายมุมมอง': 'Operate the livestream system and switch between multiple camera angles',
+    'ตรวจสอบระบบเสียง ไมโครโฟน และอุปกรณ์ที่เกี่ยวข้องก่อนและระหว่างการถ่ายทอดสด และสแตนบายเพื่อแก้ไขปัญหาเฉพาะหน้าระหว่างการถ่ายทอดสด': 'Check the audio, microphones and related equipment before and during the broadcast, and stand by to fix problems on the spot, e.g. mic problems or no sound',
+    'Coordinator (จัดหา influencer)': 'Coordinator (influencer sourcing)',
+    'ค้นคว้าและคัดเลือกประเด็นข่าวประจำวันเพื่อนำมาต่อยอดเป็นเรื่องราวที่น่าสนใจ': 'Research and select daily news topics to develop into interesting stories',
+    'วิเคราะห์ประเด็นเชื่อมโยงและหาแง่มุมใหม่เพื่อขยายกลุ่มเป้าหมายและเพิ่มความน่าสนใจให้กับเนื้อหา': 'Analyse related angles and find new perspectives to widen the audience and make the content more engaging',
+    'เขียนสคริปต์และจัดทำ Storyboard เพื่อวางลำดับการนำเสนอ': 'Write scripts and create storyboards to plan the order of the presentation',
+    'บันทึกเสียงประกอบวิดีโอ': 'Record voice-over for the video',
+    'ตัดต่อวิดีโอตามเสียงบรรยาย พร้อมเรียบเรียงและสลับฟุตเทจให้สอดคล้องกับเนื้อหา': 'Edit the video to the narration, arranging and cutting between footage to match the content',
+    'จัดทำภาพประกอบด้วย Adobe Photoshop หรือเครื่องมือ AI ในกรณีที่ไม่มีภาพที่เหมาะสม': 'Create illustrations with Adobe Photoshop or AI tools when no suitable image is available',
+    'ออกแบบภาพปกวิดีโอให้สอดคล้องกับเนื้อหาและรูปแบบของแต่ละคลิป': 'Design video cover images that match each clip’s content and format',
     'ตั้งแต่คัดเลือกอินฟลูเอนเซอร์ ไปจนถึงวางแผนคอนเทนต์ ประสานงานการผลิต และติดตามผลหลังจบงาน': 'From selecting influencers to planning content, coordinating production and tracking the results once the work is done.',
     'คัดเลือก': 'Select',
     'ค้นหาและคัดเลือกอินฟลูเอนเซอร์ที่เหมาะกับงาน': 'Find and select influencers who suit the job',
@@ -121,6 +140,9 @@
     'ฝึกงาน': 'Internship'
   };
   const TH = {
+    'July – October 2024 (Internship)': 'กรกฎาคม – ตุลาคม 2024 (Internship)',
+    'Product': 'ถ่ายสินค้า',
+    'Monitor': 'มอนิเตอร์จอ',
     'Influencer sourcing': 'จัดหาอินฟลูเอนเซอร์',
     'Video': 'วิดีโอ', 'Videographer': 'วิดีโอ', 'Video footage shot on wide and tight cameras, in vertical and horizontal formats, used to make both short-form and long-form clips.': 'ฟุตเทจวิดีโอที่ถ่าย กล้องกว้าง กล้องแคบ แนวตั้ง และแนวนอน ที่ใช้ในการทำคลิปวิดีโอสำหรับคลิปสั้นและคลิปยาว',
     'Every clip is lit on location, adapted to the time available and the suitability of the space.': 'ทุกคลิปมีการจัดแสงตามหน้างานทุกครั้ง ตามระยะเวลา และความเหมาะสมของสถานที่', 'Now showing': 'กำลังแสดง', 'Open on YouTube': 'เปิดใน YouTube', 'Open on TikTok': 'เปิดใน TikTok',
