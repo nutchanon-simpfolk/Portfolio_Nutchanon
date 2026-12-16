@@ -868,7 +868,6 @@ h1,h2,h3,p{margin:0}
  .kol-timeline-copy{margin-bottom:14px}
  .kol-timeline-media,.kol-timeline-data{margin-top:0}
 }
-
 </style>
 </head>
 <body>
@@ -1499,6 +1498,53 @@ function kolsView() {
         <div class="kol-timeline-marker"><span>01</span></div>
         <p class="kol-timeline-tag">RESEARCH &amp; INSIGHT</p>
         <h3>ทำความเข้าใจ Influencer</h3>
+        <p class="kol-timeline-copy">พูดคุยเพื่อเข้าใจความต้องการ ปัญหา ความกังวล และผลลัพธ์ที่คาดหวัง พร้อมวิเคราะห์ไลฟ์สไตล์และบุคลิก</p>
+        <figure class="kol-timeline-media"><img src="images/kols/Kols-01.png" alt="ตัวอย่างการทำความเข้าใจ Influencer" loading="lazy"></figure>
+      </article>
+      <article class="kol-timeline-item rv">
+        <div class="kol-timeline-marker"><span>02</span></div>
+        <p class="kol-timeline-tag">CREATIVE STRATEGY</p>
+        <h3>วางแนวคิดคอนเทนต์</h3>
+        <p class="kol-timeline-copy">คิดไอเดียให้เข้ากับตัวตนของ Influencer และเป้าหมายของแบรนด์ โดยเลือกวิธีสื่อสารให้เหมาะกับแต่ละวัตถุประสงค์</p>
+        <div class="kol-timeline-data">
+          <div><span>A / PAID MEDIA</span><b>คอนเทนต์เพื่อโฆษณา</b><p>สื่อสารจุดเด่นและกระตุ้นผลลัพธ์ของแคมเปญ</p></div>
+          <div><span>B / ORGANIC</span><b>คอนเทนต์บนช่อง Creator</b><p>เล่าเรื่องอย่างเป็นธรรมชาติ เข้ากับตัวตนของ Influencer</p></div>
+        </div>
+      </article>
+      <article class="kol-timeline-item rv">
+        <div class="kol-timeline-marker"><span>03</span></div>
+        <p class="kol-timeline-tag">BRIEFING &amp; COORDINATION</p>
+        <h3>บรีฟและประสานงาน</h3>
+        <p class="kol-timeline-copy">จัดทำบรีฟให้ชัดเจน ทั้งแนวคิด เนื้อหา เงื่อนไข และรายละเอียดการผลิต พร้อมประสานงานกับ Influencer และทีมที่เกี่ยวข้อง</p>
+        <figure class="kol-timeline-media"><img src="images/kols/Kols-02.png" alt="ตัวอย่างการบรีฟและประสานงาน" loading="lazy"></figure>
+      </article>
+      <article class="kol-timeline-item rv">
+        <div class="kol-timeline-marker"><span>04</span></div>
+        <p class="kol-timeline-tag">PHOTO DIRECTION</p>
+        <h3>กำหนดทิศทางภาพ</h3>
+        <p class="kol-timeline-copy">รวบรวม Reference กำหนด Mood &amp; Tone และประสานเรื่องท่าทาง การโพส และองค์ประกอบภาพให้สอดคล้องกับแบรนด์</p>
+        <figure class="kol-timeline-media"><img src="images/kols/Kols-04.jpg" alt="ตัวอย่างภาพตามทิศทางที่กำหนด" loading="lazy"></figure>
+      </article>
+    </div>
+  </section>
+`;
+}
+function otherView() {
+  const O = S.other;
+  return `
+  ${(O.films || []).length ? `<section class="wrap page-head">
+    <div class="sec-head rv"><h2 class="h-l">Short films</h2></div>
+    <div class="films">${O.films.map(f => { const id = ytId(f.url); return `<article class="film rv"><div class="film-v${id ? ' can-play' : ''}"${id ? ` data-yt="${id}" data-url="${esc(f.url)}" data-title="${esc(f.title)}" role="button" tabindex="0" aria-label="Play ${esc(f.title)}"` : ''}>${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">${PLAY}</span>` : ''}</div><div class="film-b"><div class="chips">${(f.roles || []).map(r => `<span>${esc(r)}</span>`).join('')}</div><h3>${esc(f.title)}</h3><p><b>Detail</b> · ${esc(f.detail)}</p><p><b>Concept</b> · ${esc(f.concept)}</p></div></article>`; }).join('')}</div>
+  </section>` : ''}
+  <section class="wrap section"><div class="big2">
+    <div class="feat dark rv"><div><p class="eyebrow" style="color:#a1a1a6">01</p><h2 class="h-l" style="margin-top:6px">${esc(O.events.title)}</h2></div><p class="lead">${esc(O.events.lead)}</p><ul>${evList(O.events.list, O.events.items)}</ul></div>
+    ${O.workshops ? `<div class="feat gray rv"><div><p class="eyebrow">02</p><h2 class="h-l" style="margin-top:6px">${esc(O.workshops.title)}</h2></div><p class="lead">${esc(O.workshops.lead)}</p><ul>${evList(O.workshops.list)}</ul></div>` : ''}
+  </div></section>
+  <section class="wrap section" style="padding-top:0">
+    <div class="card rv" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div><h2 class="h-m">Have an event or a campaign brief?</h2><p style="color:var(--mute);margin-top:6px">Send the date, place and goal. We’ll reply with a plan.</p></div>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
   </section>`;
 }
 
