@@ -1012,7 +1012,7 @@ const ROUTES = [
 ];
 const pick = (src, alt) => ({ src, alt });
 const cover = {
-  editor: ALL.find(p => p.f === 'prangfah1.jpg') || ALL[0],
+  editor: pick('images/cover/cover-01.png', 'A-roll 01 cover'),
   photographer: ALL.find(p => p.f === 'ply1.jpg') || ALL[0],
   videographer: ALL.find(p => p.f === 'luna1.jpg') || ALL[0],
   kols: ALL.find(p => p.f === 'prangfah2.jpg') || ALL[0],
