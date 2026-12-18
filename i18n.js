@@ -113,7 +113,7 @@
     'ค้นหาอินฟลูเอนเซอร์ที่เหมาะสมกับงาน และจัดทำพรีเซนต์สำหรับนำเสนอบริษัท': 'Searched for influencers suited to the job and prepared presentations for the company',
     'จัดทำรีพอร์ตหลังจบแคมเปญเกี่ยวกับสินค้า': 'Prepared post-campaign reports on the products',
     'ทำจ่ายตามรอบแก่อินฟลูเอนเซอร์แต่ละคน': 'Handled payments to each influencer on schedule',
-    'กด Artist เพื่อดูผลงานแยกตามศิลปิน หรือสลับ Color mode เพื่อดูแยกภาพสี/ขาวดำ': 'Tap Artist to browse by artist, or switch Color mode to split the photos into color and black & white.',
+    'กดปุ่มศิลปินเพื่อดูผลงานแยกตามศิลปิน หรือสลับโหมดสีเพื่อดูแยกภาพสี/ขาวดำ': 'Tap Artist to browse by artist, or switch Color mode to split the photos into color and black & white.',
     'ภาพบุคคล เบื้องหลัง และช่วงเวลาระหว่างงาน รวมไว้ด้วยกัน': 'Portraits, behind the scenes and in-between moments, all in one place.',
     'ศิลปินที่ได้ร่วมงานด้วย ใช้ชื่อเดียวกับ Instagram กดชื่อหรือปุ่มเพื่อไปที่โปรไฟล์ หรือกดภาพเพื่อดูผลงาน': 'Artists I have worked with, named as on Instagram. Tap a name or button to open the profile, or tap a photo to view the work.',
     'ปี 2026 @cosdent': '2026 @cosdent',
