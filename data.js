@@ -248,6 +248,16 @@ window.SITE = {
           details: ['อภิปรายเกี่ยวกับการเรียนการสอน และทุนการศึกษา', 'จัดกิจกรรมตอบคำถามชิงของรางวัล'] }
       ]
     },
+    graphics: {
+      title: 'Graphics',
+      lead: 'โปสเตอร์สินค้าและงานออกแบบกราฟิก',
+      images: [
+        { src: 'images/graphic/Graphic_01.jpg', alt: 'Boots product poster: Look at we, new arrival' },
+        { src: 'images/graphic/Graphic_02.png', alt: 'Handmade leather footwear poster: Cut Shoe Siberian' },
+        { src: 'images/graphic/Graphic_03.png', alt: 'Adidas Predator football boot poster' },
+        { src: 'images/graphic/Graphic_04.png', alt: 'Basketball poster: Shaqnosis' }
+      ]
+    },
     /* หนังสั้น (Short films): url = ลิงก์ YouTube  เล่นพรีวิวอัตโนมัติ (ปิดเสียง) เมื่อเลื่อนถึง  roles = บทบาทของคุณ */
     films: [
       { title: 'DELIRIUM AMANT', roles: ['ผู้ช่วยตากล้อง', 'โลเคชัน'], detail: 'หนังสั้นประกวดตอนมหาวิทยาลัย', concept: 'ความทรงจำที่ปวดร้าวจนก่อกำเนิดบุคลิกใหม่', url: 'https://youtu.be/5G3MFsJqRSs' },

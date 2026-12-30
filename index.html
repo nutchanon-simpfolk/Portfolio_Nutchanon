@@ -518,6 +518,11 @@ h1,h2,h3,p{margin:0}
 .big2 .feat ul{margin-top:8px}
 .feat-wide{min-height:0}
 .feat-wide ul{margin-top:8px}
+@media (min-width:861px){.feat-wide .lead.gfx-lead{align-self:flex-end;padding-bottom:10px}}
+.feat-wide .gfx{flex:1 1 100%}
+.gfx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.gfx img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#1d1d1f}
+@media (max-width:900px){.gfx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Home KOLs strip: condensed timeline */
 .hk-box{background:var(--surface);border-radius:var(--r);padding:clamp(22px,3.5vw,48px)}
 .hk-box .hk li::before{background:var(--surface)}
@@ -1513,6 +1518,9 @@ function otherView() {
     <div class="feat dark rv"><div><p class="eyebrow" style="color:#a1a1a6">01</p><h2 class="h-l" style="margin-top:6px">${esc(O.events.title)}</h2></div><p class="lead">${esc(O.events.lead)}</p><ul>${evList(O.events.list, O.events.items)}</ul></div>
     ${O.workshops ? `<div class="feat gray rv"><div><p class="eyebrow">02</p><h2 class="h-l" style="margin-top:6px">${esc(O.workshops.title)}</h2></div><p class="lead">${esc(O.workshops.lead)}</p><ul>${evList(O.workshops.list)}</ul></div>` : ''}
   </div></section>
+  ${O.graphics ? `<section class="wrap section" style="padding-top:0">
+    <div class="feat dark feat-wide rv"><div><p class="eyebrow" style="color:#a1a1a6">03</p><h2 class="h-l" style="margin-top:6px">${esc(O.graphics.title)}</h2></div><p class="lead gfx-lead">${esc(O.graphics.lead)}</p><div class="gfx">${O.graphics.images.map(g => `<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join('')}</div></div>
+  </section>` : ''}
   <section class="wrap section" style="padding-top:0">
     <div class="card rv" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
       <div><h2 class="h-m">Have an event or a campaign brief?</h2><p style="color:var(--mute);margin-top:6px">Send the date, place and goal. We’ll reply with a plan.</p></div>

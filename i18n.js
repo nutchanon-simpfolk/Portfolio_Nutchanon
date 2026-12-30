@@ -6,6 +6,7 @@
    To change a translation or add a new sentence, edit the dictionaries below. */
 (() => {
   const EN = {
+    'โปสเตอร์สินค้าและงานออกแบบกราฟิก': 'Product posters and graphic design',
     'จากการเข้าใจคน สู่คอนเทนต์ที่ตอบโจทย์แบรนด์': 'From understanding people to content that serves the brand',
     'ทำความเข้าใจ Influencer': 'Understand the influencer',
     'วางแนวคิดคอนเทนต์': 'Shape the content concept',
@@ -155,6 +156,7 @@
     'ฝึกงาน': 'Internship'
   };
   const TH = {
+    'Graphics': 'กราฟิก',
     'View KOLs': 'ดูหน้า KOLs',
     'Influencer collaboration': 'การทำงานร่วมกับ Influencer',
     'Professional skills': 'ทักษะวิชาชีพ',
