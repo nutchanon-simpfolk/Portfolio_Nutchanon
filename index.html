@@ -521,6 +521,10 @@ h1,h2,h3,p{margin:0}
 @media (min-width:861px){.feat-wide .lead.gfx-lead{align-self:flex-end;padding-bottom:10px}}
 .feat-wide .gfx{flex:1 1 100%}
 .gfx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.gfx-b{display:block;padding:0;border:0;background:none;border-radius:14px;overflow:hidden;cursor:zoom-in;min-width:0}
+.gfx-b img{transition:transform .35s ease}
+.gfx-b:hover img{transform:scale(1.03)}
+.gfx-b:focus-visible{outline:2px solid #f5f5f7;outline-offset:3px}
 .gfx img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#1d1d1f}
 @media (max-width:900px){.gfx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Home KOLs strip: condensed timeline */
@@ -1515,7 +1519,7 @@ function otherView() {
     <div class="films">${O.films.map(f => { const id = ytId(f.url); return `<article class="film rv"><div class="film-v${id ? ' can-play' : ''}"${id ? ` data-yt="${id}" data-url="${esc(f.url)}" data-title="${esc(f.title)}" role="button" tabindex="0" aria-label="Play ${esc(f.title)}"` : ''}>${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">${PLAY}</span>` : ''}</div><div class="film-b"><div class="chips">${(f.roles || []).map(r => `<span>${esc(r)}</span>`).join('')}</div><h3>${esc(f.title)}</h3><p><b>Detail</b> · ${esc(f.detail)}</p><p><b>Concept</b> · ${esc(f.concept)}</p></div></article>`; }).join('')}</div>
   </section>` : ''}
   ${O.graphics ? `<section class="wrap section" style="padding-top:calc(clamp(40px,6vw,88px) - clamp(28px,4vw,56px))">
-    <div class="feat dark feat-wide rv"><div><p class="eyebrow" style="color:#a1a1a6">01</p><h2 class="h-l" style="margin-top:6px">${esc(O.graphics.title)}</h2></div><p class="lead gfx-lead">${esc(O.graphics.lead)}</p><div class="gfx">${O.graphics.images.map(g => `<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join('')}</div></div>
+    <div class="feat dark feat-wide rv"><div><p class="eyebrow" style="color:#a1a1a6">01</p><h2 class="h-l" style="margin-top:6px">${esc(O.graphics.title)}</h2></div><p class="lead gfx-lead">${esc(O.graphics.lead)}</p><div class="gfx">${O.graphics.images.map((g, i) => `<button type="button" class="gfx-b" data-i="${i}" aria-label="View larger: ${esc(g.alt)}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"></button>`).join('')}</div></div>
   </section>` : ''}
   <section class="wrap section" style="padding-top:0"><div class="big2">
     <div class="feat dark rv"><div><p class="eyebrow" style="color:#a1a1a6">02</p><h2 class="h-l" style="margin-top:6px">${esc(O.events.title)}</h2></div><p class="lead">${esc(O.events.lead)}</p><ul>${evList(O.events.list, O.events.items)}</ul></div>
@@ -1552,6 +1556,8 @@ function route() {
     });
   }
   if (r === 'other') {
+    const gl = (S.other.graphics && S.other.graphics.images || []).map((g, i) => ({ src: g.src, alt: g.alt, cap: g.alt, label: 'Graphics', n: i + 1, t: '' }));
+    document.querySelectorAll('.gfx-b').forEach(b => b.addEventListener('click', () => openLB(gl, +b.dataset.i, b)));
     const fv = [...document.querySelectorAll('.film-v[data-yt]')];
     fv.forEach(el => { el._orig = el.innerHTML; });
     const on = el => { if (el.classList.contains('on')) return; if (CARD) { openClip(el.dataset.url); return; } el.classList.add('on'); el.innerHTML = ytFrame(el.dataset.yt, el.dataset.title); };
