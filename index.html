@@ -1514,13 +1514,13 @@ function otherView() {
     <div class="sec-head rv"><h2 class="h-l">Short films</h2></div>
     <div class="films">${O.films.map(f => { const id = ytId(f.url); return `<article class="film rv"><div class="film-v${id ? ' can-play' : ''}"${id ? ` data-yt="${id}" data-url="${esc(f.url)}" data-title="${esc(f.title)}" role="button" tabindex="0" aria-label="Play ${esc(f.title)}"` : ''}>${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">${PLAY}</span>` : ''}</div><div class="film-b"><div class="chips">${(f.roles || []).map(r => `<span>${esc(r)}</span>`).join('')}</div><h3>${esc(f.title)}</h3><p><b>Detail</b> · ${esc(f.detail)}</p><p><b>Concept</b> · ${esc(f.concept)}</p></div></article>`; }).join('')}</div>
   </section>` : ''}
-  <section class="wrap section"><div class="big2">
-    <div class="feat dark rv"><div><p class="eyebrow" style="color:#a1a1a6">01</p><h2 class="h-l" style="margin-top:6px">${esc(O.events.title)}</h2></div><p class="lead">${esc(O.events.lead)}</p><ul>${evList(O.events.list, O.events.items)}</ul></div>
-    ${O.workshops ? `<div class="feat gray rv"><div><p class="eyebrow">02</p><h2 class="h-l" style="margin-top:6px">${esc(O.workshops.title)}</h2></div><p class="lead">${esc(O.workshops.lead)}</p><ul>${evList(O.workshops.list)}</ul></div>` : ''}
-  </div></section>
-  ${O.graphics ? `<section class="wrap section" style="padding-top:0">
-    <div class="feat dark feat-wide rv"><div><p class="eyebrow" style="color:#a1a1a6">03</p><h2 class="h-l" style="margin-top:6px">${esc(O.graphics.title)}</h2></div><p class="lead gfx-lead">${esc(O.graphics.lead)}</p><div class="gfx">${O.graphics.images.map(g => `<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join('')}</div></div>
+  ${O.graphics ? `<section class="wrap section">
+    <div class="feat dark feat-wide rv"><div><p class="eyebrow" style="color:#a1a1a6">01</p><h2 class="h-l" style="margin-top:6px">${esc(O.graphics.title)}</h2></div><p class="lead gfx-lead">${esc(O.graphics.lead)}</p><div class="gfx">${O.graphics.images.map(g => `<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join('')}</div></div>
   </section>` : ''}
+  <section class="wrap section" style="padding-top:0"><div class="big2">
+    <div class="feat dark rv"><div><p class="eyebrow" style="color:#a1a1a6">02</p><h2 class="h-l" style="margin-top:6px">${esc(O.events.title)}</h2></div><p class="lead">${esc(O.events.lead)}</p><ul>${evList(O.events.list, O.events.items)}</ul></div>
+    ${O.workshops ? `<div class="feat gray rv"><div><p class="eyebrow">03</p><h2 class="h-l" style="margin-top:6px">${esc(O.workshops.title)}</h2></div><p class="lead">${esc(O.workshops.lead)}</p><ul>${evList(O.workshops.list)}</ul></div>` : ''}
+  </div></section>
   <section class="wrap section" style="padding-top:0">
     <div class="card rv" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
       <div><h2 class="h-m">Have an event or a campaign brief?</h2><p style="color:var(--mute);margin-top:6px">Send the date, place and goal. We’ll reply with a plan.</p></div>
